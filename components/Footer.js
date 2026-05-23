@@ -7,11 +7,7 @@ export default function Footer() {
         <div className="footer-grid">
           <div className="footer-brand">
             <Link href="/" className="logo">
-              <svg className="logo-mark" viewBox="0 0 64 64" aria-hidden="true">
-                <rect width="64" height="64" rx="10" fill="#0F2A52" />
-                <path d="M14 50V14h7l22 25V14h7v36h-7L21 25v25z" className="n-mark" />
-              </svg>
-              NAVOR
+              <img src="/Imagens/navor-logo.svg" alt="Navor" className="logo-img" />
             </Link>
             <p>Operador logístico tecnológico premium. Inteligência operacional para empresas que não podem falhar.</p>
             <div className="social-list">

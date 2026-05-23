@@ -226,6 +226,18 @@ header.scrolled {
   color: var(--branco);
 }
 .logo-mark { width: 32px; height: 32px; flex-shrink: 0; }
+.logo-img {
+  height: 32px;
+  width: auto;
+  max-width: 100%;
+  display: block;
+  flex-shrink: 0;
+}
+.site-footer .logo-img { height: 36px; }
+@media (max-width: 720px) {
+  .logo-img { height: 26px; }
+  .site-footer .logo-img { height: 30px; }
+}
 
 nav ul {
   display: flex;

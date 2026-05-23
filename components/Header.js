@@ -5,11 +5,7 @@ export default function Header({ active }) {
     <header id="header">
       <div className="nav-inner">
         <Link href="/" className="logo" aria-label="Navor voltar ao topo">
-          <svg className="logo-mark" viewBox="0 0 64 64" aria-hidden="true">
-            <rect width="64" height="64" rx="10" fill="#0F2A52" />
-            <path d="M14 50V14h7l22 25V14h7v36h-7L21 25v25z" className="n-mark" />
-          </svg>
-          NAVOR
+          <img src="/Imagens/navor-logo.svg" alt="Navor" className="logo-img" />
         </Link>
         <nav aria-label="Principal">
           <ul>
