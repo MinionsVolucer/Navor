@@ -1,5 +1,7 @@
 'use client';
 
+import CustomSelect from './CustomSelect';
+
 export default function ContatoForm() {
   const onSubmit = (e) => {
     e.preventDefault();
@@ -25,28 +27,36 @@ export default function ContatoForm() {
         </div>
         <div className="login-form-field">
           <label>Volume mensal estimado*</label>
-          <select required defaultValue="" style={{ fontFamily: 'inherit', fontSize: 15, padding: '14px 16px', background: 'var(--grafite)', border: '1px solid rgba(0,0,0,.55)', borderRadius: 12, color: 'var(--branco)' }}>
-            <option value="">Selecione</option>
-            <option>Até 5.000 pedidos</option>
-            <option>5.000 a 30.000</option>
-            <option>30.000 a 100.000</option>
-            <option>Acima de 100.000</option>
-            <option>Indústria pesada (B2B)</option>
-          </select>
+          <CustomSelect
+            name="volume"
+            required
+            placeholder="Selecione"
+            options={[
+              'Até 5.000 pedidos',
+              '5.000 a 30.000',
+              '30.000 a 100.000',
+              'Acima de 100.000',
+              'Indústria pesada (B2B)',
+            ]}
+          />
         </div>
         <div className="login-form-field">
           <label>Vertical / setor*</label>
-          <select required defaultValue="" style={{ fontFamily: 'inherit', fontSize: 15, padding: '14px 16px', background: 'var(--grafite)', border: '1px solid rgba(0,0,0,.55)', borderRadius: 12, color: 'var(--branco)' }}>
-            <option value="">Selecione</option>
-            <option>E-commerce / D2C</option>
-            <option>Indústria farma</option>
-            <option>Indústria pesada</option>
-            <option>Alimentos & bebidas</option>
-            <option>Fashion premium</option>
-            <option>Marketplace</option>
-            <option>Importação / distribuição</option>
-            <option>Outro</option>
-          </select>
+          <CustomSelect
+            name="vertical"
+            required
+            placeholder="Selecione"
+            options={[
+              'E-commerce / D2C',
+              'Indústria farma',
+              'Indústria pesada',
+              'Alimentos & bebidas',
+              'Fashion premium',
+              'Marketplace',
+              'Importação / distribuição',
+              'Outro',
+            ]}
+          />
         </div>
         <div className="login-form-field"><label>Conte um pouco sobre seu desafio</label><textarea rows="4" placeholder="Ex: temos OTIF abaixo de 90% em SP capital e queremos migrar de operador..."></textarea></div>
         <button type="submit" style={{ marginTop: 8, background: 'var(--laranja)', color: 'var(--branco)', fontWeight: 700, padding: 14, borderRadius: 12, fontFamily: 'Sora,sans-serif', fontSize: 15 }}>Enviar solicitação →</button>

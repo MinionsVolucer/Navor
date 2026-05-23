@@ -361,63 +361,245 @@ nav a:hover::after, nav a.active::after { width: 100%; }
   .logo { font-size: 17px; gap: 8px; }
   .logo-mark { width: 28px; height: 28px; }
 }
+/* Footer do menu mobile (CTAs + contato) — escondido por padrão, só aparece no menu mobile aberto */
+.nav-mobile-footer { display: none; }
+
 @media (max-width: 1100px) {
 
-  /* Menu mobile aberto */
+  /* === MENU MOBILE — cards modernos com ícones === */
   header nav.mobile-open > ul {
-    display: flex;
+    display: flex !important;
     flex-direction: column;
     position: fixed;
     top: var(--header-h);
     left: 0;
     right: 0;
-    background: rgba(14, 14, 16, 0.98);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    padding: 16px 20px calc(28px + env(safe-area-inset-bottom, 0px));
-    gap: 4px;
-    border-bottom: 1px solid rgba(0,0,0,.55);
-    box-shadow: var(--shadow-lg);
-    max-height: calc(100dvh - var(--header-h));
+    bottom: 0;
+    width: 100vw;
+    height: calc(100dvh - var(--header-h));
+    z-index: 99;
+    background:
+      radial-gradient(ellipse 100% 60% at 50% 0%, rgba(255,107,26,.06) 0%, transparent 60%),
+      radial-gradient(ellipse 100% 50% at 50% 100%, rgba(30,90,168,.08) 0%, transparent 60%),
+      var(--grafite);
+    padding: 18px 16px calc(20px + env(safe-area-inset-bottom, 0px));
+    margin: 0;
+    list-style: none;
+    gap: 0;
     overflow-y: auto;
     overscroll-behavior: contain;
     -webkit-overflow-scrolling: touch;
-    touch-action: pan-y;
-    animation: mobileMenuIn 0.3s var(--ease);
+    animation: mobileMenuIn 0.25s var(--ease);
   }
-  header nav.mobile-open > ul > li > a {
+  header nav.mobile-open > ul > li {
+    list-style: none;
+    margin: 0 0 10px;
+    padding: 0;
+    position: static;
+    z-index: auto;
     display: block;
-    padding: 14px 12px;
+  }
+  header nav.mobile-open > ul > li:last-child { margin-bottom: 0; }
+
+  /* Cada item vira um CARD com ícone à esquerda + texto */
+  header nav.mobile-open > ul > li > a,
+  header nav.mobile-open > ul > li.has-dropdown > a {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
+    margin: 0;
     font-size: 15px;
     font-weight: 600;
     color: var(--branco);
-    border-radius: 8px;
+    text-align: left;
+    text-decoration: none;
+    background: rgba(255,255,255,.025);
+    border: 1px solid rgba(255,255,255,.05);
+    border-radius: 14px;
+    transition: background var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease);
   }
-  header nav.mobile-open > ul > li > a:hover,
-  header nav.mobile-open > ul > li > a:active {
-    background: rgba(255,107,26,.08);
+  header nav.mobile-open > ul > li > a::after,
+  header nav.mobile-open > ul > li > a::before { display: none !important; content: none !important; }
+
+  /* Ícone laranja num quadradinho */
+  header nav.mobile-open .nav-mob-icon {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background: rgba(255,107,26,.1);
     color: var(--laranja);
+    transition: background var(--t-fast) var(--ease);
   }
-  header nav.mobile-open > ul > li > a::after { display: none; }
-  /* Dropdown vira lista expandida no mobile */
-  header nav.mobile-open .dropdown-menu {
-    position: static;
+  header nav.mobile-open .nav-mob-icon svg { width: 18px; height: 18px; }
+  header nav.mobile-open .nav-mob-text {
+    color: var(--branco);
+    font-family: 'Sora', sans-serif;
+    letter-spacing: -0.005em;
+  }
+
+  /* Chevron sutil à direita */
+  header nav.mobile-open .nav-mob-chev {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    color: var(--cinza-med);
+    opacity: 0.5;
+    transition: transform var(--t-fast) var(--ease), color var(--t-fast) var(--ease), opacity var(--t-fast) var(--ease);
+  }
+  header nav.mobile-open .nav-mob-chev svg { width: 14px; height: 14px; }
+
+  /* Texto preenche o espaço restante */
+  header nav.mobile-open .nav-mob-text { flex: 1; }
+
+  /* Active só pro item da página atual — NÃO usa :hover/:active pra evitar sticky touch */
+  header nav.mobile-open > ul > li > a.active {
+    background: rgba(255,107,26,.08);
+    border-color: rgba(255,107,26,.25);
+  }
+  header nav.mobile-open > ul > li > a.active .nav-mob-icon {
+    background: var(--laranja);
+    color: var(--branco);
+  }
+  /* :hover só em dispositivo com cursor real (desktop) */
+  @media (hover: hover) {
+    header nav.mobile-open > ul > li > a:hover {
+      background: rgba(255,107,26,.08);
+      border-color: rgba(255,107,26,.25);
+    }
+    header nav.mobile-open > ul > li > a:hover .nav-mob-icon {
+      background: var(--laranja);
+      color: var(--branco);
+    }
+  }
+
+  /* Serviços expandido */
+  header nav.mobile-open .has-dropdown.submenu-open > a {
+    background: rgba(255,107,26,.08);
+    border-color: rgba(255,107,26,.25);
+  }
+  header nav.mobile-open .has-dropdown.submenu-open .nav-mob-icon {
+    background: var(--laranja);
+    color: var(--branco);
+  }
+  header nav.mobile-open .has-dropdown.submenu-open .nav-mob-chev {
+    transform: rotate(180deg);
+    color: var(--laranja);
     opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
-    transform: none;
+  }
+  header nav.mobile-open .dropdown-caret { display: none !important; }
+  /* Submenu: COMPLETAMENTE removido do fluxo quando fechado */
+  header nav.mobile-open .dropdown-menu {
+    display: none !important;
+    position: static;
     background: transparent;
     border: none;
     box-shadow: none;
-    padding: 0 0 0 12px;
-    margin: 0 0 8px;
-    min-width: 0;
+    padding: 0;
+    margin: 0;
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
   }
+  /* Quando expandido, vira flex column com card próprio */
+  header nav.mobile-open .has-dropdown.submenu-open .dropdown-menu {
+    display: flex !important;
+    flex-direction: column;
+    gap: 4px;
+    padding: 6px 8px 8px;
+    margin: 8px 0 0;
+    background: rgba(255,107,26,.04);
+    border: 1px solid rgba(255,107,26,.2);
+    border-radius: 14px;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
   header nav.mobile-open .dropdown-menu::before { display: none; }
-  header nav.mobile-open .dropdown-menu a { padding: 10px 12px; font-size: 14px; }
+  header nav.mobile-open .dropdown-menu li {
+    list-style: none;
+  }
+  header nav.mobile-open .dropdown-menu a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 12px;
+    font-size: 14px;
+    font-weight: 500;
+    border-radius: 10px;
+    color: var(--cinza-claro);
+    text-align: left;
+    transition: background var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
+  }
+  header nav.mobile-open .dropdown-menu a:hover {
+    background: rgba(255,107,26,.1);
+    color: var(--branco);
+  }
   header nav.mobile-open .dropdown-menu .desc { display: none; }
+  header nav.mobile-open .dropdown-menu .lbl { font-weight: 600; color: inherit; }
+  header nav.mobile-open .dropdown-icon {
+    width: 28px; height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    background: rgba(255,107,26,.15);
+    color: var(--laranja);
+    flex-shrink: 0;
+  }
+  header nav.mobile-open .dropdown-icon svg { width: 14px; height: 14px; }
+
+  /* Rodapé do menu mobile: empurrado pro fim com auto margin, CTAs + contato */
+  header nav.mobile-open .nav-mobile-footer {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 12px;
+  }
+  .nav-mobile-divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,.08), transparent);
+    margin: 0 0 16px;
+  }
+  .nav-mobile-cta {
+    width: 100%;
+    justify-content: center;
+    font-size: 15px;
+    padding: 15px 18px;
+    border-radius: 12px;
+  }
+  .nav-mobile-cta.btn-ghost {
+    background: rgba(255,255,255,.03);
+    border-color: rgba(255,255,255,.08);
+  }
+  .nav-mobile-cta .btn-arrow { font-size: 16px; }
+  .nav-mobile-contact {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    margin-top: 18px;
+    padding: 14px 4px 0;
+    border-top: 1px solid rgba(255,255,255,.05);
+  }
+  .nav-mobile-contact a {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--cinza-med);
+    padding: 5px 8px;
+    border-radius: 6px;
+    transition: background var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
+  }
+  .nav-mobile-contact a:first-child {
+    color: var(--ciano);
+    font-weight: 600;
+  }
+  .nav-mobile-contact a:hover { background: rgba(255,255,255,.04); }
 }
 @keyframes mobileMenuIn {
   from { opacity: 0; transform: translateY(-8px); }
@@ -1646,13 +1828,15 @@ html:not(.js-reveal) .reveal { opacity: 1; transform: none; transition: none; }
   font-family: inherit;
   font-size: 14px;
   padding: 12px 14px;
-  background: rgba(255,255,255,.05);
+  background: var(--grafite);
   border: 1px solid rgba(0,0,0,.55);
   border-radius: var(--radius-md);
   color: var(--branco);
+  box-sizing: border-box;
 }
-.cta-form input::placeholder, .cta-form textarea::placeholder { color: var(--cinza-med); }
-.cta-form input:focus, .cta-form select:focus, .cta-form textarea:focus { outline: none; border-color: var(--ciano); }
+.cta-form input::placeholder, .cta-form textarea::placeholder { color: var(--cinza-med); opacity: 0.55; }
+.cta-form input:focus, .cta-form select:focus, .cta-form textarea:focus { outline: none; border-color: var(--laranja); }
+.cta-form .custom-select-trigger { background: var(--grafite); font-size: 14px; padding: 12px 14px; }
 .cta-form button {
   margin-top: 6px;
   background: var(--laranja);
@@ -2032,7 +2216,76 @@ html:not(.js-reveal) .reveal { opacity: 1; transform: none; transition: none; }
 .login-form-field select:focus { outline: none; border-color: var(--ciano); }
 .login-form-field input::placeholder,
 .login-form-field textarea::placeholder { color: var(--cinza-med); opacity: 0.55; }
-/* Opções do dropdown (quando aberto) — fundo escuro + texto branco, sem destaque fixo */
+/* CustomSelect — dropdown custom em React (controle total do hover laranja) */
+.custom-select { position: relative; width: 100%; }
+.custom-select-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-family: inherit;
+  font-size: 15px;
+  padding: 14px 16px;
+  background: var(--grafite);
+  border: 1px solid rgba(0,0,0,.55);
+  border-radius: var(--radius-md);
+  color: var(--branco);
+  cursor: pointer;
+  box-sizing: border-box;
+  transition: border-color var(--t-fast) var(--ease);
+  text-align: left;
+}
+.custom-select-trigger:hover { border-color: var(--laranja); }
+.custom-select-trigger.open {
+  border-color: var(--laranja);
+  box-shadow: 0 0 0 3px rgba(255,107,26,.18);
+}
+.custom-select-trigger .placeholder { color: var(--cinza-med); opacity: 0.55; }
+.custom-select-chevron {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  color: var(--cinza-med);
+  transition: transform var(--t-fast) var(--ease);
+}
+.custom-select-trigger.open .custom-select-chevron { transform: rotate(180deg); }
+.custom-select-list {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  z-index: 50;
+  list-style: none;
+  margin: 0;
+  padding: 6px;
+  background: var(--grafite-2);
+  border: 1px solid rgba(0,0,0,.55);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  max-height: 260px;
+  overflow-y: auto;
+  animation: customSelectIn 0.15s var(--ease);
+}
+@keyframes customSelectIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.custom-select-option {
+  padding: 10px 12px;
+  font-size: 14px;
+  color: var(--branco);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
+}
+.custom-select-option:hover,
+.custom-select-option.selected {
+  background: var(--laranja);
+  color: var(--branco);
+}
+
+/* Opções do dropdown nativo (caso reste algum select) — fundo escuro + texto branco */
 .login-form-field select option,
 form select option,
 select option {

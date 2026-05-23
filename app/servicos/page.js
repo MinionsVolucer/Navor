@@ -17,7 +17,7 @@ export default function Page() {
         <div className="grid-bg"></div>
         <div className="container">
           <div className="page-hero-inner">
-            <div className="breadcrumbs"><Link href="/">início</Link><span>/</span><span>serviços</span></div>
+            <div className="breadcrumbs"><Link href="/">início</Link><span>/</span><span>resumo</span></div>
             <div className="eyebrow">Serviços logísticos</div>
             <h1>Operação <span className="text-grad">end-to-end</span> sob uma única infraestrutura.</h1>
             <p className="lead">Da recepção da carga ao destinatário final toda etapa da cadeia logística operada por times Navor, plataforma Navor e SLA Navor. Sem terceirizações invisíveis, sem caixa-preta operacional.</p>

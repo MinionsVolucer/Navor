@@ -1,5 +1,7 @@
 'use client';
 
+import CustomSelect from './CustomSelect';
+
 export default function CtaBanner() {
   const onSubmit = (e) => {
     e.preventDefault();
@@ -25,13 +27,18 @@ export default function CtaBanner() {
               <input type="text" placeholder="Seu nome" required />
               <input type="email" placeholder="E-mail corporativo" required />
               <input type="text" placeholder="Empresa" required />
-              <select required defaultValue="">
-                <option value="">Volume mensal estimado</option>
-                <option>Até 5.000 pedidos</option>
-                <option>5.000 a 30.000 pedidos</option>
-                <option>30.000 a 100.000 pedidos</option>
-                <option>Acima de 100.000 pedidos</option>
-              </select>
+              <CustomSelect
+                name="volume"
+                required
+                placeholder="Volume mensal estimado"
+                options={[
+                  'Até 5.000 pedidos',
+                  '5.000 a 30.000 pedidos',
+                  '30.000 a 100.000 pedidos',
+                  'Acima de 100.000 pedidos',
+                ]}
+              />
+
               <button type="submit">Solicitar análise →</button>
               <div className="cta-form-note">Seus dados estão protegidos pela LGPD. Não compartilhamos com terceiros.</div>
             </form>

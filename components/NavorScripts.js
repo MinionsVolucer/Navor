@@ -153,6 +153,25 @@ export default function NavorScripts() {
       faqHandlers.forEach(([el, h]) => el.removeEventListener('click', h));
     });
 
+    // ---- Submenu toggle (Serviços) ----
+    // Clicar em "Serviços" nunca navega — só expande/colapsa o submenu.
+    // Pra ir pra /servicos, o usuário usa o item "Resumo" dentro do submenu.
+    // No desktop o dropdown também abre no hover via CSS (continua funcionando).
+    const submenuHandlers = [];
+    document.querySelectorAll('header nav .has-dropdown > a').forEach((link) => {
+      const handler = (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        const li = link.closest('.has-dropdown');
+        if (li) li.classList.toggle('submenu-open');
+      };
+      link.addEventListener('click', handler);
+      submenuHandlers.push([link, handler]);
+    });
+    cleanups.push(() => {
+      submenuHandlers.forEach(([el, h]) => el.removeEventListener('click', h));
+    });
+
     // ---- Mobile menu toggle ----
     const mobileToggle = document.querySelector('.mobile-toggle');
     const mainNav = document.querySelector('header nav');
