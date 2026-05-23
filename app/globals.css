@@ -2010,7 +2010,10 @@ html:not(.js-reveal) .reveal { opacity: 1; transform: none; transition: none; }
   text-transform: uppercase;
   color: var(--cinza-med);
 }
-.login-form input {
+.login-form input,
+.login-form-field input,
+.login-form-field textarea,
+.login-form-field select {
   width: 100%;
   font-family: inherit;
   font-size: 15px;
@@ -2019,10 +2022,44 @@ html:not(.js-reveal) .reveal { opacity: 1; transform: none; transition: none; }
   border: 1px solid rgba(0,0,0,.55);
   border-radius: var(--radius-md);
   color: var(--branco);
+  box-sizing: border-box;
   transition: border-color var(--t-fast) var(--ease);
 }
-.login-form input:focus { outline: none; border-color: var(--ciano); }
+.login-form-field textarea { resize: vertical; min-height: 96px; font-family: inherit; }
+.login-form input:focus,
+.login-form-field input:focus,
+.login-form-field textarea:focus,
+.login-form-field select:focus { outline: none; border-color: var(--ciano); }
+.login-form-field input::placeholder,
+.login-form-field textarea::placeholder { color: var(--cinza-med); opacity: 0.55; }
+/* Opções do dropdown (quando aberto) — fundo escuro + texto branco, sem destaque fixo */
+.login-form-field select option,
+form select option,
+select option {
+  background-color: var(--grafite-2);
+  color: var(--branco);
+  padding: 8px;
+}
+/* Hover em opção: laranja em vez do azul padrão do navegador */
+.login-form-field select option:hover,
+.login-form-field select option:focus,
+form select option:hover,
+form select option:focus,
+select option:hover,
+select option:focus {
+  background: var(--laranja) !important;
+  background-color: var(--laranja) !important;
+  color: var(--branco) !important;
+  box-shadow: 0 0 10px 100px var(--laranja) inset !important;
+}
 .login-form-field { display: flex; flex-direction: column; gap: 6px; }
+.login-form-field label {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--cinza-med);
+}
 .login-form-row {
   display: flex;
   align-items: center;
