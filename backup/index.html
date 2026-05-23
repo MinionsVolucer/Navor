@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#0A1F3D" />
+<title>Navor Inteligência logística em movimento</title>
+<meta name="description" content="Centros logísticos, fulfillment e distribuição operados por dados. Para empresas que tratam logística como vantagem competitiva." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230A1F3D'/%3E%3Cpath d='M14 50V14h7l22 25V14h7v36h-7L21 25v25z' fill='%23FF6B1A'/%3E%3C/svg%3E" />
+
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<header id="header">
+  <div class="nav-inner">
+    <a href="index.html" class="logo" aria-label="Navor voltar ao topo">
+      <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true">
+        <rect width="64" height="64" rx="10" fill="#0F2A52"/>
+        <path d="M14 50V14h7l22 25V14h7v36h-7L21 25v25z" class="n-mark"/>
+      </svg>
+      NAVOR
+    </a>
+    <nav aria-label="Principal">
+      <ul>
+        <li><a href="empresa.html">Empresa</a></li>
+        <li class="has-dropdown">
+          <a href="servicos.html">Serviços ▾</a>
+          <ul class="dropdown-menu">
+            <li><a href="centro-logistico.html"><span class="dropdown-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="8" width="18" height="13" rx="1"/><path d="M3 8l9-5 9 5"/></svg></span><span class="dropdown-text"><span class="lbl">Centro logístico</span><span class="desc">Hubs estratégicos automatizados</span></span></a></li>
+            <li><a href="armazenagem.html"><span class="dropdown-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg></span><span class="dropdown-text"><span class="lbl">Armazenagem</span><span class="desc">Picking inteligente e WMS</span></span></a></li>
+            <li><a href="distribuicao.html"><span class="dropdown-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/><path d="M2 18V8a1 1 0 0 1 1-1h11v11M14 9h4l4 4v5h-2"/></svg></span><span class="dropdown-text"><span class="lbl">Distribuição</span><span class="desc">Last mile e regional</span></span></a></li>
+            <li><a href="transporte.html"><span class="dropdown-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg></span><span class="dropdown-text"><span class="lbl">Transporte</span><span class="desc">Frota dedicada multimodal</span></span></a></li>
+            <li><a href="fulfillment.html"><span class="dropdown-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></span><span class="dropdown-text"><span class="lbl">Fulfillment</span><span class="desc">B2B, D2C e marketplaces</span></span></a></li>
+          </ul>
+        </li>
+        <li><a href="tecnologia.html">Tecnologia</a></li>
+        <li><a href="cases.html">Cases</a></li>
+        <li><a href="rastreamento.html">Rastrear</a></li>
+        <li><a href="contato.html">Contato</a></li>
+      </ul>
+    </nav>
+    <div class="nav-actions">
+      <a href="area-empresarial.html" class="btn btn-ghost btn-sm">Área empresarial</a>
+      <a href="contato.html" class="btn btn-primary btn-sm">Falar com vendas</a>
+      <button class="mobile-toggle" aria-label="Abrir menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <line x1="3" y1="12" x2="21" y2="12"/>
+          <line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<section class="hero" id="home">
+  <div class="grid-bg"></div>
+  <div class="hero-bg" aria-hidden="true">
+    <svg viewBox="0 0 1440 800" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id="routeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#00C2FF" stop-opacity="0"/>
+          <stop offset="50%" stop-color="#00C2FF" stop-opacity=".8"/>
+          <stop offset="100%" stop-color="#FF6B1A" stop-opacity="0"/>
+        </linearGradient>
+        <linearGradient id="routeGrad2" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#1E5AA8" stop-opacity="0"/>
+          <stop offset="50%" stop-color="#1E5AA8" stop-opacity=".6"/>
+          <stop offset="100%" stop-color="#1E5AA8" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <path d="M-50 600 Q 400 300 800 450 T 1500 200" stroke="url(#routeGrad)" stroke-width="1.5" fill="none" stroke-dasharray="6 4">
+        <animate attributeName="stroke-dashoffset" from="0" to="-100" dur="8s" repeatCount="indefinite"/>
+      </path>
+      <path d="M-50 200 Q 500 500 900 350 T 1500 600" stroke="url(#routeGrad2)" stroke-width="1" fill="none" stroke-dasharray="4 4">
+        <animate attributeName="stroke-dashoffset" from="0" to="100" dur="12s" repeatCount="indefinite"/>
+      </path>
+      <g>
+        <circle cx="200" cy="400" r="3" fill="#00C2FF"/>
+        <circle cx="200" cy="400" r="3" fill="#00C2FF" opacity="0.4"><animate attributeName="r" from="3" to="30" dur="2s" repeatCount="indefinite"/><animate attributeName="opacity" from="0.6" to="0" dur="2s" repeatCount="indefinite"/></circle>
+        <circle cx="800" cy="450" r="3" fill="#FF6B1A"/>
+        <circle cx="800" cy="450" r="3" fill="#FF6B1A" opacity="0.4"><animate attributeName="r" from="3" to="30" dur="2.4s" repeatCount="indefinite" begin="0.5s"/><animate attributeName="opacity" from="0.6" to="0" dur="2.4s" repeatCount="indefinite" begin="0.5s"/></circle>
+        <circle cx="1200" cy="300" r="3" fill="#00C2FF"/>
+        <circle cx="1200" cy="300" r="3" fill="#00C2FF" opacity="0.4"><animate attributeName="r" from="3" to="30" dur="2.8s" repeatCount="indefinite" begin="1s"/><animate attributeName="opacity" from="0.6" to="0" dur="2.8s" repeatCount="indefinite" begin="1s"/></circle>
+      </g>
+    </svg>
+  </div>
+
+  <div class="container">
+    <div class="hero-inner">
+      <div class="hero-content">
+        <div class="eyebrow">Operador logístico tecnológico</div>
+        <h1>Inteligência logística <span class="accent">em movimento.</span></h1>
+        <p class="lead">Centros logísticos, fulfillment e distribuição operados por dados para empresas que tratam logística como vantagem competitiva, não como custo.</p>
+        <div class="hero-ctas">
+          <a href="contato.html" class="btn btn-primary">Falar com especialista <span class="btn-arrow">→</span></a>
+          <a href="tecnologia.html" class="btn btn-ghost">Ver plataforma</a>
+        </div>
+
+        <div class="hero-kpis">
+          <div class="kpi-cell">
+            <div class="kpi-num"><span data-counter="99.2">0</span><span class="kpi-suffix">%</span></div>
+            <div class="kpi-label">OTIF MÉDIO</div>
+          </div>
+          <div class="kpi-cell">
+            <div class="kpi-num">&lt;<span data-counter="24">0</span><span class="kpi-suffix">h</span></div>
+            <div class="kpi-label">LEAD TIME SP–RJ</div>
+          </div>
+          <div class="kpi-cell">
+            <div class="kpi-num"><span data-counter="2400">0</span><span class="kpi-suffix">+</span></div>
+            <div class="kpi-label">SKUs ATIVOS</div>
+          </div>
+          <div class="kpi-cell">
+            <div class="kpi-num"><span data-counter="12">0</span></div>
+            <div class="kpi-label">HUBS OPERACIONAIS</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="trusted">
+  <div class="container">
+    <div class="trusted-label">EMPRESAS QUE OPERAM COM A NAVOR</div>
+    <div class="trusted-grid">
+      <div class="trusted-logo">VEKTRA INDÚSTRIA</div>
+      <div class="trusted-logo">NORDA E-COMM</div>
+      <div class="trusted-logo">ATLÂNTIDA FARMA</div>
+      <div class="trusted-logo">METRIX RETAIL</div>
+      <div class="trusted-logo">FUSION FOODS</div>
+      <div class="trusted-logo">ÂMBAR D2C</div>
+    </div>
+  </div>
+</section>
+
+<section id="servicos">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">O que fazemos</div>
+      <h2>Operação logística completa, sob uma única infraestrutura.</h2>
+      <p>Da estocagem inteligente à entrega final monitorada por dados verticalizamos cada etapa para entregar previsibilidade, escala e velocidade.</p>
+    </div>
+
+    <div class="services-grid">
+      <a href="centro-logistico.html" class="service-card reveal">
+        <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="8" width="18" height="13" rx="1"/><path d="M3 8l9-5 9 5"/><path d="M9 14h6"/></svg></div>
+        <h3>Centro logístico</h3>
+        <p>Hubs estratégicos com automação WMS, mezaninos e capacidade de operar SKUs complexos em alta cadência.</p>
+        <span class="service-link">Conhecer hubs <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span>
+      </a>
+
+      <a href="armazenagem.html" class="service-card reveal">
+        <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></div>
+        <h3>Armazenagem inteligente</h3>
+        <p>Picking por luz e voz, inventário cíclico com acurácia ≥ 99,7% e zonas térmicas para cargas críticas.</p>
+        <span class="service-link">Ver capacidades <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span>
+      </a>
+
+      <a href="distribuicao.html" class="service-card reveal">
+        <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/><path d="M2 18V8a1 1 0 0 1 1-1h11v11M14 9h4l4 4v5h-2"/></svg></div>
+        <h3>Distribuição & last mile</h3>
+        <p>Frota dedicada com telemetria, ETA dinâmico em 15s e cobertura nacional via malha multimodal.</p>
+        <span class="service-link">Ver malha <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span>
+      </a>
+
+      <a href="transporte.html" class="service-card reveal">
+        <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg></div>
+        <h3>Transporte multimodal</h3>
+        <p>Rodoviário, fluvial e aéreo. Carga refrigerada, controlada e granel com SLA contratual robusto.</p>
+        <span class="service-link">Ver modais <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span>
+      </a>
+
+      <a href="fulfillment.html" class="service-card reveal">
+        <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.27 6.96L12 12.01l8.73-5.05M12 22.08V12"/></svg></div>
+        <h3>Fulfillment B2B & D2C</h3>
+        <p>Operação white-label, embalagem com identidade do cliente e integração nativa com Shopify, VTEX e Magento.</p>
+        <span class="service-link">Ver integrações <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span>
+      </a>
+
+      <a href="tecnologia.html" class="service-card reveal">
+        <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9h6v6H9z"/><path d="M9 1v4M15 1v4M9 19v4M15 19v4M1 9h4M1 15h4M19 9h4M19 15h4"/></svg></div>
+        <h3>Navor OS · Plataforma</h3>
+        <p>WMS, TMS, OMS e BI em uma única plataforma. API-first, com SDKs em Node.js e Python.</p>
+        <span class="service-link">Ver tecnologia <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="platform" id="plataforma">
+  <div class="container">
+    <div class="platform-inner">
+      <div class="reveal">
+        <div class="eyebrow">Navor OS</div>
+        <h2 style="font-size:clamp(32px,4vw,44px); margin-bottom:18px;">A plataforma que opera sua logística como um produto.</h2>
+        <p style="font-size:17px; color:var(--cinza-med); max-width:520px;">Um único sistema unifica WMS, TMS, OMS e BI. APIs documentadas, webhooks em todos os eventos críticos e SDKs oficiais em Node.js e Python.</p>
+
+        <div class="platform-features">
+          <div class="feature-item">
+            <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+            <div class="feature-text"><h4>Visibilidade em tempo real</h4><p>Telemetria atualizada a cada 15 segundos. ETA dinâmico com base em trânsito, clima e janela.</p></div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+            <div class="feature-text"><h4>Integração API-first</h4><p>OpenAPI 3.1, autenticação OAuth2, webhooks idempotentes. Conecte em horas não em meses.</p></div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div>
+            <div class="feature-text"><h4>Business intelligence nativo</h4><p>Dashboards executivos, export em CSV/Parquet, conexão direta com Looker, Power BI e Tableau.</p></div>
+          </div>
+        </div>
+
+        <a href="tecnologia.html" class="btn btn-primary" style="margin-top:36px;">Conhecer Navor OS <span class="btn-arrow">→</span></a>
+      </div>
+
+      <div class="reveal">
+        <div class="platform-screen">
+          <div class="screen-header">
+            <div class="screen-tabs">
+              <div class="screen-tab active">Operação</div>
+              <div class="screen-tab">Pedidos</div>
+              <div class="screen-tab">Frota</div>
+              <div class="screen-tab">Relatórios</div>
+            </div>
+            <div class="screen-search mono">$ navor-cli status --live</div>
+          </div>
+          <div class="screen-grid">
+            <div class="screen-card">
+              <div class="screen-card-label">OTIF (30 DIAS)</div>
+              <div class="screen-card-value">99,4<span style="font-size:18px;color:var(--laranja);">%</span></div>
+              <div class="screen-bar"><div class="screen-bar-fill" style="width:99%"></div></div>
+            </div>
+            <div class="screen-card">
+              <div class="screen-card-label">OCT MÉDIO</div>
+              <div class="screen-card-value">38<span style="font-size:18px;color:var(--cinza-med);">min</span></div>
+              <div class="screen-bar"><div class="screen-bar-fill" style="width:72%"></div></div>
+            </div>
+            <div class="screen-card">
+              <div class="screen-card-label">FROTA EM ROTA</div>
+              <div class="screen-card-value">214<span style="font-size:14px;color:var(--verde);">+8</span></div>
+              <div class="screen-bar"><div class="screen-bar-fill" style="width:85%"></div></div>
+            </div>
+            <div class="screen-card">
+              <div class="screen-card-label">CUSTO/PEDIDO</div>
+              <div class="screen-card-value">R$6,82<span style="font-size:14px;color:var(--verde);">-3%</span></div>
+              <div class="screen-bar"><div class="screen-bar-fill" style="width:42%"></div></div>
+            </div>
+          </div>
+          <div class="screen-chart">
+            <svg viewBox="0 0 360 96" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="chartGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#FF6B1A" stop-opacity=".4"/>
+                  <stop offset="100%" stop-color="#FF6B1A" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <path d="M0 70 L40 60 L80 65 L120 45 L160 50 L200 30 L240 38 L280 20 L320 25 L360 12 L360 96 L0 96 Z" fill="url(#chartGrad)"/>
+              <path d="M0 70 L40 60 L80 65 L120 45 L160 50 L200 30 L240 38 L280 20 L320 25 L360 12" stroke="#FF6B1A" stroke-width="1.5" fill="none"/>
+              <path d="M0 78 L40 75 L80 80 L120 70 L160 72 L200 58 L240 60 L280 50 L320 52 L360 42" stroke="#00C2FF" stroke-width="1.5" fill="none" stroke-dasharray="3 3" opacity=".7"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Diferenciais Navor</div>
+      <h2>6 pilares que sustentam uma operação premium.</h2>
+    </div>
+    <div class="diff-grid">
+      <div class="diff-card reveal"><div class="diff-num">01 / TECNOLOGIA</div><h3>Plataforma proprietária</h3><p>WMS, TMS, OMS e BI unificados. APIs RESTful, webhooks e SDKs oficiais em Node.js e Python.</p></div>
+      <div class="diff-card reveal"><div class="diff-num">02 / VISIBILIDADE</div><h3>Rastreamento em 15s</h3><p>Telemetria contínua, ETA dinâmico recalculado por trânsito e clima, tracking white-label.</p></div>
+      <div class="diff-card reveal"><div class="diff-num">03 / AUTOMAÇÃO</div><h3>Armazém automatizado</h3><p>Picking por luz e voz, AGVs em hubs flagship, sorter automático e drones de inventário.</p></div>
+      <div class="diff-card reveal"><div class="diff-num">04 / OPERAÇÃO 24/7</div><h3>Torre de controle</h3><p>Equipe própria monitorando exceções, com SLA de resposta a anomalias em menos de 5 minutos.</p></div>
+      <div class="diff-card reveal"><div class="diff-num">05 / EFICIÊNCIA</div><h3>8 KPIs contratuais</h3><p>OTIF, OCT, ODD, acurácia, custo por pedido, lead time, reverso e NPS reportados mensalmente.</p></div>
+      <div class="diff-card reveal"><div class="diff-num">06 / CUSTOMIZAÇÃO</div><h3>Squad por vertical</h3><p>Time dedicado para farma, alimentos, eletrônicos, fashion e D2C com onboarding em 60 dias.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="cases" id="cases">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Cases & resultados</div>
+      <h2>Operações reais, métricas comprovadas.</h2>
+      <p>Resultados de clientes ativos com mais de 18 meses de relacionamento Navor.</p>
+    </div>
+    <div class="cases-grid">
+      <article class="case-card reveal">
+        <span class="case-tag">E-commerce</span>
+        <div class="case-metric">-38<span class="unit">%</span></div>
+        <h3>Lead time reduzido em peak season</h3>
+        <p>Marketplace de eletrônicos com 1.2M pedidos/ano passou de 4,2 para 2,6 dias úteis SP–capital após migração para o hub Cajamar.</p>
+        <div class="case-footer"><span class="mono">12.000 SKUs</span> · <span class="mono">9 meses de operação</span></div>
+      </article>
+      <article class="case-card reveal">
+        <span class="case-tag">Indústria farma</span>
+        <div class="case-metric">99,8<span class="unit">%</span></div>
+        <h3>OTIF em distribuição regulada</h3>
+        <p>Operação GDP-certificada para 14 distribuidoras hospitalares, com câmara fria 2–8°C e rastreabilidade serial por lote.</p>
+        <div class="case-footer"><span class="mono">+820 entregas/mês</span> · <span class="mono">ANVISA compliant</span></div>
+      </article>
+      <article class="case-card reveal">
+        <span class="case-tag">D2C premium</span>
+        <div class="case-metric">+62<span class="unit">pts</span></div>
+        <h3>NPS de destinatário final</h3>
+        <p>Marca D2C de bens de consumo elevou NPS de 24 para 86 após adoção do fulfillment white-label com embalagem proprietária.</p>
+        <div class="case-footer"><span class="mono">38.000 pedidos/mês</span> · <span class="mono">14 estados atendidos</span></div>
+      </article>
+    </div>
+    <div class="text-center" style="margin-top:48px;"><a href="cases.html" class="btn btn-ghost">Ver todos os cases <span class="btn-arrow">→</span></a></div>
+  </div>
+</section>
+
+<section class="tracking" id="rastreamento">
+  <div class="container">
+    <div class="tracking-card reveal">
+      <div>
+        <div class="eyebrow">Rastreamento Navor</div>
+        <h2>Acompanhe sua carga em tempo real.</h2>
+        <p>Insira o código Navor que você recebeu no e-mail de confirmação ou na integração com seu ERP.</p>
+        <form class="tracking-form" onsubmit="event.preventDefault(); window.location.href='rastreamento.html';">
+          <input type="text" class="tracking-input mono" placeholder="NV-2287-4419-XK" aria-label="Código de rastreamento" />
+          <button type="submit" class="btn btn-primary">Rastrear <span class="btn-arrow">→</span></button>
+        </form>
+        <p style="font-size:13px; color:var(--cinza-med); margin-top:18px;">Você também pode acessar o <a href="area-empresarial.html" style="color:var(--ciano);">portal empresarial</a> para visualizar todos os pedidos da sua operação.</p>
+      </div>
+      <div class="tracking-mock">
+        <div class="tracking-status"><span class="tracking-id">NV-2287-4419-XK</span><span class="tracking-pill">EM ROTA</span></div>
+        <div class="tracking-steps">
+          <div class="tracking-step done"><div class="tracking-step-icon">✓</div><div class="tracking-step-content"><div class="tracking-step-title">Pedido criado</div><div class="tracking-step-meta">20/05 · 08:14 · HUB-CAJ-01</div></div></div>
+          <div class="tracking-step done"><div class="tracking-step-icon">✓</div><div class="tracking-step-content"><div class="tracking-step-title">Separado e expedido</div><div class="tracking-step-meta">20/05 · 16:42 · NV-1054</div></div></div>
+          <div class="tracking-step active"><div class="tracking-step-icon">●</div><div class="tracking-step-content"><div class="tracking-step-title">Em trânsito · ETA 11 min</div><div class="tracking-step-meta">21/05 · 14:21 · ROTA-14</div></div></div>
+          <div class="tracking-step"><div class="tracking-step-icon">○</div><div class="tracking-step-content"><div class="tracking-step-title">Entrega prevista</div><div class="tracking-step-meta">21/05 · 14:32 · DESTINO</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="cobertura">
+  <div class="container">
+    <div class="coverage-inner">
+      <div class="reveal">
+        <div class="eyebrow">Cobertura Nacional</div>
+        <h2 style="font-size:clamp(32px,4vw,44px); margin-bottom:18px;">Uma malha logística construída para escalar com você.</h2>
+        <p style="font-size:17px; color:var(--cinza-med); max-width:520px;">12 hubs operacionais, 4 centros de fulfillment automatizados e cobertura em todas as 27 unidades federativas via parceiros certificados Navor Ready.</p>
+        <div class="coverage-stats">
+          <div class="coverage-stat"><div class="coverage-stat-num">12</div><div class="coverage-stat-label">Hubs operacionais</div></div>
+          <div class="coverage-stat"><div class="coverage-stat-num">340<span class="unit">k</span></div><div class="coverage-stat-label">m² de armazenagem</div></div>
+          <div class="coverage-stat"><div class="coverage-stat-num">820<span class="unit">+</span></div><div class="coverage-stat-label">Veículos na frota</div></div>
+          <div class="coverage-stat"><div class="coverage-stat-num">27</div><div class="coverage-stat-label">UFs atendidas</div></div>
+        </div>
+      </div>
+      <div class="coverage-list reveal">
+        <div class="coverage-list-header">
+          <span class="mono" style="font-size:11px; color:var(--cinza-med); letter-spacing:.1em;">REDE NAVOR · 12 HUBS ATIVOS</span>
+        </div>
+        <div class="coverage-hubs">
+          <div class="coverage-hub flagship"><span class="coverage-hub-uf">SP</span><span class="coverage-hub-name">Cajamar · Hub Flagship</span><span class="coverage-hub-tag">FLAGSHIP</span></div>
+          <div class="coverage-hub"><span class="coverage-hub-uf">SP</span><span class="coverage-hub-name">Embu das Artes</span><span class="coverage-hub-tag">ATIVO</span></div>
+          <div class="coverage-hub"><span class="coverage-hub-uf">RJ</span><span class="coverage-hub-name">Duque de Caxias</span><span class="coverage-hub-tag">ATIVO</span></div>
+          <div class="coverage-hub"><span class="coverage-hub-uf">MG</span><span class="coverage-hub-name">Contagem</span><span class="coverage-hub-tag">ATIVO</span></div>
+          <div class="coverage-hub"><span class="coverage-hub-uf">PR</span><span class="coverage-hub-name">Curitiba</span><span class="coverage-hub-tag">ATIVO</span></div>
+          <div class="coverage-hub"><span class="coverage-hub-uf">RS</span><span class="coverage-hub-name">Canoas</span><span class="coverage-hub-tag">ATIVO</span></div>
+          <div class="coverage-hub"><span class="coverage-hub-uf">SC</span><span class="coverage-hub-name">Itajaí · Alfandegado</span><span class="coverage-hub-tag">ATIVO</span></div>
+          <div class="coverage-hub"><span class="coverage-hub-uf">BA</span><span class="coverage-hub-name">Simões Filho</span><span class="coverage-hub-tag">ATIVO</span></div>
+          <div class="coverage-hub"><span class="coverage-hub-uf">PE</span><span class="coverage-hub-name">Jaboatão</span><span class="coverage-hub-tag">ATIVO</span></div>
+          <div class="coverage-hub"><span class="coverage-hub-uf">CE</span><span class="coverage-hub-name">Maracanaú</span><span class="coverage-hub-tag">ATIVO</span></div>
+          <div class="coverage-hub"><span class="coverage-hub-uf">DF</span><span class="coverage-hub-name">Brasília</span><span class="coverage-hub-tag">ATIVO</span></div>
+          <div class="coverage-hub"><span class="coverage-hub-uf">AM</span><span class="coverage-hub-name">Manaus · ZFM</span><span class="coverage-hub-tag">ATIVO</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contato" style="padding-top:40px; padding-bottom:120px;">
+  <div class="container">
+    <div class="cta-banner reveal">
+      <div class="cta-banner-inner">
+        <div>
+          <div class="eyebrow" style="color:rgba(255,255,255,.85);">Fale com a Navor</div>
+          <h2>Pronto para transformar logística em vantagem competitiva?</h2>
+          <p>Nossa squad comercial responde em até 4 horas úteis com uma análise inicial baseada no seu volume e malha atual.</p>
+          <ul style="list-style:none; margin-top:24px; display:flex; flex-direction:column; gap:8px; font-size:14px; color:rgba(255,255,255,.9);">
+            <li>✓ Análise gratuita de malha logística</li>
+            <li>✓ Simulação de OTIF e custo por pedido</li>
+            <li>✓ Onboarding em 60 dias com squad presencial</li>
+          </ul>
+        </div>
+        <form class="cta-form" onsubmit="event.preventDefault(); alert('Recebemos! Nossa squad comercial entrará em contato em até 4h úteis.');">
+          <input type="text" placeholder="Seu nome" required />
+          <input type="email" placeholder="E-mail corporativo" required />
+          <input type="text" placeholder="Empresa" required />
+          <select required>
+            <option value="">Volume mensal estimado</option>
+            <option>Até 5.000 pedidos</option>
+            <option>5.000 a 30.000 pedidos</option>
+            <option>30.000 a 100.000 pedidos</option>
+            <option>Acima de 100.000 pedidos</option>
+          </select>
+          <button type="submit">Solicitar análise →</button>
+          <div class="cta-form-note">Seus dados estão protegidos pela LGPD. Não compartilhamos com terceiros.</div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">
+          <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="10" fill="#0F2A52"/><path d="M14 50V14h7l22 25V14h7v36h-7L21 25v25z" class="n-mark"/></svg>
+          NAVOR
+        </a>
+        <p>Operador logístico tecnológico premium. Inteligência operacional para empresas que não podem falhar.</p>
+        <div class="social-list">
+          <a href="#" class="social-icon" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5C3.9 3 3 3.9 3 5v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM8.3 18.3H5.7V9.7h2.7v8.6zM7 8.6c-.9 0-1.6-.7-1.6-1.6S6.1 5.4 7 5.4s1.6.7 1.6 1.6S7.9 8.6 7 8.6zM18.3 18.3h-2.7v-4.2c0-1 0-2.3-1.4-2.3s-1.6 1.1-1.6 2.2v4.3h-2.7V9.7h2.6v1.2c.4-.7 1.3-1.4 2.6-1.4 2.8 0 3.3 1.8 3.3 4.2v4.6z"/></svg></a>
+          <a href="#" class="social-icon" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+          <a href="#" class="social-icon" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 7.2c-.2-1-1-1.8-2-2C17.7 5 12 5 12 5s-5.7 0-7.6.2c-1 .2-1.8 1-2 2C2.2 9.2 2.2 12 2.2 12s0 2.8.2 4.8c.2 1 1 1.8 2 2 1.9.2 7.6.2 7.6.2s5.7 0 7.6-.2c1-.2 1.8-1 2-2 .2-2 .2-4.8.2-4.8s0-2.8-.2-4.8zM10 15.5v-7l6 3.5-6 3.5z"/></svg></a>
+        </div>
+      </div>
+      <div class="footer-col"><h5>Serviços</h5><ul><li><a href="centro-logistico.html">Centro logístico</a></li><li><a href="armazenagem.html">Armazenagem</a></li><li><a href="distribuicao.html">Distribuição</a></li><li><a href="transporte.html">Transporte</a></li><li><a href="fulfillment.html">Fulfillment</a></li></ul></div>
+      <div class="footer-col"><h5>Plataforma</h5><ul><li><a href="tecnologia.html">Navor OS</a></li><li><a href="tecnologia.html#api">API & Documentação</a></li><li><a href="tecnologia.html#integracoes">Integrações</a></li><li><a href="area-empresarial.html">Portal cliente</a></li><li><a href="rastreamento.html">Rastreamento</a></li></ul></div>
+      <div class="footer-col"><h5>Empresa</h5><ul><li><a href="empresa.html">Sobre a Navor</a></li><li><a href="empresa.html#lideranca">Liderança</a></li><li><a href="empresa.html#carreiras">Carreiras</a></li><li><a href="cases.html">Cases</a></li><li><a href="empresa.html#esg">ESG</a></li></ul></div>
+      <div class="footer-col"><h5>Contato</h5><ul><li><a href="mailto:contato@navor.com.br">contato@navor.com.br</a></li><li><a href="tel:+551130000000">+55 11 3000-0000</a></li><li><a href="contato.html">Cajamar/SP · HQ</a></li><li><a href="contato.html">Suporte 24/7</a></li><li><a href="contato.html">Imprensa</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2026 Navor Logística Inteligente · CNPJ 00.000.000/0001-00</div>
+      <div class="footer-cert"><span>ISO 9001</span><span>ISO 27001</span><span>GDP</span><span>SASSMAQ</span><span>LGPD</span></div>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

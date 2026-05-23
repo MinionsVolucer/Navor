@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="theme-color" content="#0A1F3D" />
+<title>Rastreamento Navor</title>
+<meta name="description" content="Rastreie seu pedido Navor em tempo real. Atualização a cada 15 segundos, ETA dinâmico e notificações automáticas." />
+<link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230A1F3D'/%3E%3Cpath d='M14 50V14h7l22 25V14h7v36h-7L21 25v25z' fill='%23FF6B1A'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<header id="header">
+  <div class="nav-inner">
+    <a href="index.html" class="logo"><svg class="logo-mark" viewBox="0 0 64 64"><rect width="64" height="64" rx="10" fill="#0F2A52"/><path d="M14 50V14h7l22 25V14h7v36h-7L21 25v25z" class="n-mark"/></svg>NAVOR</a>
+    <nav><ul>
+      <li><a href="empresa.html">Empresa</a></li>
+      <li class="has-dropdown"><a href="servicos.html">Serviços ▾</a>
+        <ul class="dropdown-menu">
+          <li><a href="centro-logistico.html"><span class="dropdown-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="8" width="18" height="13" rx="1"/><path d="M3 8l9-5 9 5"/></svg></span><span class="dropdown-text"><span class="lbl">Centro logístico</span><span class="desc">Hubs estratégicos</span></span></a></li>
+          <li><a href="armazenagem.html"><span class="dropdown-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg></span><span class="dropdown-text"><span class="lbl">Armazenagem</span><span class="desc">WMS e picking</span></span></a></li>
+          <li><a href="distribuicao.html"><span class="dropdown-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/><path d="M2 18V8a1 1 0 0 1 1-1h11v11M14 9h4l4 4v5h-2"/></svg></span><span class="dropdown-text"><span class="lbl">Distribuição</span><span class="desc">Last mile</span></span></a></li>
+          <li><a href="transporte.html"><span class="dropdown-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg></span><span class="dropdown-text"><span class="lbl">Transporte</span><span class="desc">Multimodal</span></span></a></li>
+          <li><a href="fulfillment.html"><span class="dropdown-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></span><span class="dropdown-text"><span class="lbl">Fulfillment</span><span class="desc">B2B e D2C</span></span></a></li>
+        </ul>
+      </li>
+      <li><a href="tecnologia.html">Tecnologia</a></li>
+      <li><a href="cases.html">Cases</a></li>
+      <li><a href="rastreamento.html" class="active">Rastrear</a></li>
+      <li><a href="contato.html">Contato</a></li>
+    </ul></nav>
+    <div class="nav-actions">
+      <a href="area-empresarial.html" class="btn btn-ghost btn-sm">Área empresarial</a>
+      <a href="contato.html" class="btn btn-primary btn-sm">Falar com vendas</a>
+      <button class="mobile-toggle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<section class="page-hero hero-rastreamento">
+  <div class="grid-bg"></div>
+  <div class="container">
+    <div class="page-hero-inner">
+      <div class="breadcrumbs"><a href="index.html">início</a><span>/</span><span>rastreamento</span></div>
+      <div class="eyebrow">Rastreamento Navor</div>
+      <h1>Onde está sua <span class="text-grad">carga?</span></h1>
+      <p class="lead">Digite o código Navor que você recebeu por e-mail ou que aparece no seu painel empresarial. Atualizamos a posição a cada 15 segundos.</p>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:40px;">
+  <div class="container">
+    <div class="tracking-card reveal">
+      <div>
+        <h2 style="margin-bottom:14px;">Insira o código de rastreamento</h2>
+        <p style="margin-bottom:24px; color:var(--cinza-med);">O código tem 13 caracteres e começa com <span class="mono" style="color:var(--ciano);">NV-</span>. Exemplo: <span class="mono" style="color:var(--branco);">NV-2287-4419-XK</span>.</p>
+        <form class="tracking-form" onsubmit="event.preventDefault();">
+          <input type="text" class="tracking-input mono" placeholder="NV-XXXX-XXXX-XX" aria-label="Código de rastreamento" />
+          <button type="submit" class="btn btn-primary">Rastrear <span class="btn-arrow">→</span></button>
+        </form>
+        <div style="margin-top:32px; padding:18px; background:rgba(0,194,255,.05); border:1px solid rgba(0,194,255,.15); border-radius:12px;">
+          <div style="font-size:13px; font-weight:600; color:var(--ciano); margin-bottom:6px;">⚡ Já é cliente empresarial?</div>
+          <div style="font-size:14px; color:var(--cinza-claro);">Acesse a <a href="area-empresarial.html" style="color:var(--ciano);">área empresarial</a> e veja todos os pedidos da sua operação em uma única tela.</div>
+        </div>
+      </div>
+      <div class="tracking-mock">
+        <div class="tracking-status"><span class="tracking-id">NV-2287-4419-XK</span><span class="tracking-pill">EM ROTA</span></div>
+        <div class="tracking-steps">
+          <div class="tracking-step done"><div class="tracking-step-icon">✓</div><div class="tracking-step-content"><div class="tracking-step-title">Pedido criado</div><div class="tracking-step-meta">20/05 · 08:14 · HUB-CAJ-01</div></div></div>
+          <div class="tracking-step done"><div class="tracking-step-icon">✓</div><div class="tracking-step-content"><div class="tracking-step-title">Separado e expedido</div><div class="tracking-step-meta">20/05 · 16:42 · NV-1054</div></div></div>
+          <div class="tracking-step active"><div class="tracking-step-icon">●</div><div class="tracking-step-content"><div class="tracking-step-title">Em trânsito · ETA 11 min</div><div class="tracking-step-meta">21/05 · 14:21 · ROTA-14</div></div></div>
+          <div class="tracking-step"><div class="tracking-step-icon">○</div><div class="tracking-step-content"><div class="tracking-step-title">Entrega prevista</div><div class="tracking-step-meta">21/05 · 14:32 · DESTINO</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Estados possíveis</div>
+      <h2>O que cada status significa.</h2>
+      <p>Transparência radical é nosso princípio. Cada estado tem definição clara e SLA associado.</p>
+    </div>
+    <div class="grid-2">
+      <div class="card reveal" style="padding:24px;"><div style="display:flex; align-items:center; gap:12px; margin-bottom:8px;"><span class="pill orange">CRIADO</span></div><h3>Pedido recebido</h3><p>O pedido entrou na Navor OS e está em validação. Tipicamente passa para o próximo estado em &lt; 5 minutos.</p></div>
+      <div class="card reveal" style="padding:24px;"><div style="display:flex; align-items:center; gap:12px; margin-bottom:8px;"><span class="pill">EM SEPARAÇÃO</span></div><h3>Picking em andamento</h3><p>Operador (ou AGV) está coletando os SKUs nas estantes. Tempo médio: 12 segundos por item.</p></div>
+      <div class="card reveal" style="padding:24px;"><div style="display:flex; align-items:center; gap:12px; margin-bottom:8px;"><span class="pill">EMBALADO</span></div><h3>Conferido e embalado</h3><p>Volume foi conferido por scanner, embalado e está aguardando expedição. Etiqueta de transporte gerada.</p></div>
+      <div class="card reveal" style="padding:24px;"><div style="display:flex; align-items:center; gap:12px; margin-bottom:8px;"><span class="pill green">EXPEDIDO</span></div><h3>Saiu do hub</h3><p>Carga foi expedida, lacrada e está com o motorista. Telemetria de bordo ativa.</p></div>
+      <div class="card reveal" style="padding:24px;"><div style="display:flex; align-items:center; gap:12px; margin-bottom:8px;"><span class="pill" style="background:rgba(0,194,255,.1); color:var(--ciano);">EM TRÂNSITO</span></div><h3>Em movimento</h3><p>Posição atualizada a cada 15 segundos. ETA recalculado dinamicamente conforme trânsito e clima.</p></div>
+      <div class="card reveal" style="padding:24px;"><div style="display:flex; align-items:center; gap:12px; margin-bottom:8px;"><span class="pill" style="background:rgba(255,107,26,.1); color:var(--laranja);">SAIU PARA ENTREGA</span></div><h3>Last mile ativo</h3><p>Volume está na rota final de entrega. Destinatário recebe SMS/email com janela de 2h.</p></div>
+      <div class="card reveal" style="padding:24px;"><div style="display:flex; align-items:center; gap:12px; margin-bottom:8px;"><span class="pill green">ENTREGUE</span></div><h3>Sucesso</h3><p>Carga entregue ao destinatário. Foto e assinatura digital arquivadas. NPS automático em 24h.</p></div>
+      <div class="card reveal" style="padding:24px;"><div style="display:flex; align-items:center; gap:12px; margin-bottom:8px;"><span class="pill" style="background:rgba(230,57,70,.1); color:var(--vermelho);">EXCEÇÃO</span></div><h3>Anomalia detectada</h3><p>Atraso, tentativa frustrada, endereço incorreto ou desvio de rota. Suporte é acionado automaticamente.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Perguntas frequentes</div>
+      <h2>Sobre seu rastreamento.</h2>
+    </div>
+    <div class="faq reveal">
+      <div class="faq-item"><button class="faq-question">Não recebi o código de rastreamento. Onde encontro?<span class="plus">+</span></button><div class="faq-answer"><div class="faq-answer-inner">O código é enviado por e-mail e SMS pela loja onde você comprou. Se você é cliente empresarial Navor, acesse a área empresarial e veja todos os códigos. Se ainda não encontrou, entre em contato com a loja onde fez a compra não temos acesso a dados pessoais sem autorização do remetente.</div></div></div>
+      <div class="faq-item"><button class="faq-question">O ETA mudou várias vezes. Por quê?<span class="plus">+</span></button><div class="faq-answer"><div class="faq-answer-inner">O ETA é recalculado dinamicamente. Trânsito intenso, fechamento de via, paradas adicionais e clima impactam a estimativa. Preferimos te dar a previsão mais honesta possível em cada momento do que uma estimativa fixa que não se cumpre.</div></div></div>
+      <div class="faq-item"><button class="faq-question">Meu pedido está em "exceção". O que fazer?<span class="plus">+</span></button><div class="faq-answer"><div class="faq-answer-inner">Exceção significa que detectamos uma anomalia e nossa torre de controle já está agindo (resposta em &lt; 5 min). Em geral, o problema é resolvido sem necessidade de ação do destinatário. Se persistir por mais de 4h, recomendamos contatar o suporte: contato@navor.com.br.</div></div></div>
+      <div class="faq-item"><button class="faq-question">Posso reagendar a entrega?<span class="plus">+</span></button><div class="faq-answer"><div class="faq-answer-inner">Sim. Quando o pedido está em "saiu para entrega", você recebe um link para escolher janela de 2h dentro do dia. Reagendamento para outro dia depende da política de cada loja remetente.</div></div></div>
+      <div class="faq-item"><button class="faq-question">É possível ter notificações em tempo real?<span class="plus">+</span></button><div class="faq-answer"><div class="faq-answer-inner">Sim por padrão, enviamos SMS e e-mail nos eventos: expedido, saiu para entrega, entrega tentada e entregue. Se você é cliente empresarial, pode ativar webhooks para receber todos os eventos via API.</div></div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="page-cta reveal">
+      <div>
+        <h3>Quer integrar nosso rastreamento ao seu site?</h3>
+        <p>Tracking white-label completo em até 7 dias, com sua marca. Sem ver Navor em nenhum lugar só você.</p>
+      </div>
+      <a href="contato.html" class="btn btn-primary btn-lg">Falar com vendas <span class="btn-arrow">→</span></a>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo"><svg class="logo-mark" viewBox="0 0 64 64"><rect width="64" height="64" rx="10" fill="#0F2A52"/><path d="M14 50V14h7l22 25V14h7v36h-7L21 25v25z" class="n-mark"/></svg>NAVOR</a>
+        <p>Operador logístico tecnológico premium. Inteligência operacional para empresas que não podem falhar.</p>
+        <div class="social-list">
+          <a href="#" class="social-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5C3.9 3 3 3.9 3 5v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM8.3 18.3H5.7V9.7h2.7v8.6zM7 8.6c-.9 0-1.6-.7-1.6-1.6S6.1 5.4 7 5.4s1.6.7 1.6 1.6S7.9 8.6 7 8.6zM18.3 18.3h-2.7v-4.2c0-1 0-2.3-1.4-2.3s-1.6 1.1-1.6 2.2v4.3h-2.7V9.7h2.6v1.2c.4-.7 1.3-1.4 2.6-1.4 2.8 0 3.3 1.8 3.3 4.2v4.6z"/></svg></a>
+          <a href="#" class="social-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+          <a href="#" class="social-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 7.2c-.2-1-1-1.8-2-2C17.7 5 12 5 12 5s-5.7 0-7.6.2c-1 .2-1.8 1-2 2C2.2 9.2 2.2 12 2.2 12s0 2.8.2 4.8c.2 1 1 1.8 2 2 1.9.2 7.6.2 7.6.2s5.7 0 7.6-.2c1-.2 1.8-1 2-2 .2-2 .2-4.8.2-4.8s0-2.8-.2-4.8zM10 15.5v-7l6 3.5-6 3.5z"/></svg></a>
+        </div>
+      </div>
+      <div class="footer-col"><h5>Serviços</h5><ul><li><a href="centro-logistico.html">Centro logístico</a></li><li><a href="armazenagem.html">Armazenagem</a></li><li><a href="distribuicao.html">Distribuição</a></li><li><a href="transporte.html">Transporte</a></li><li><a href="fulfillment.html">Fulfillment</a></li></ul></div>
+      <div class="footer-col"><h5>Plataforma</h5><ul><li><a href="tecnologia.html">Navor OS</a></li><li><a href="tecnologia.html">API</a></li><li><a href="area-empresarial.html">Portal cliente</a></li><li><a href="rastreamento.html">Rastreamento</a></li></ul></div>
+      <div class="footer-col"><h5>Empresa</h5><ul><li><a href="empresa.html">Sobre</a></li><li><a href="empresa.html#lideranca">Liderança</a></li><li><a href="empresa.html#carreiras">Carreiras</a></li><li><a href="cases.html">Cases</a></li></ul></div>
+      <div class="footer-col"><h5>Contato</h5><ul><li><a href="mailto:contato@navor.com.br">contato@navor.com.br</a></li><li><a href="tel:+551130000000">+55 11 3000-0000</a></li><li><a href="contato.html">HQ Cajamar</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2026 Navor Logística Inteligente · CNPJ 00.000.000/0001-00</div>
+      <div class="footer-cert"><span>ISO 9001</span><span>ISO 27001</span><span>GDP</span><span>SASSMAQ</span><span>LGPD</span></div>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
