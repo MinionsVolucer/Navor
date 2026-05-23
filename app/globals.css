@@ -362,12 +362,15 @@ nav a:hover::after, nav a.active::after { width: 100%; }
     background: rgba(14, 14, 16, 0.98);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
-    padding: 16px 20px 28px;
+    padding: 16px 20px calc(28px + env(safe-area-inset-bottom, 0px));
     gap: 4px;
     border-bottom: 1px solid rgba(0,0,0,.55);
     box-shadow: var(--shadow-lg);
-    max-height: calc(100vh - var(--header-h));
+    max-height: calc(100dvh - var(--header-h));
     overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-y;
     animation: mobileMenuIn 0.3s var(--ease);
   }
   header nav.mobile-open > ul > li > a {
@@ -2795,7 +2798,33 @@ footer.site-footer {
 
   /* Forms */
   .cta-form, .login-form { padding: 22px 16px; }
-  input, select, textarea { max-width: 100%; box-sizing: border-box; }
+  input, select, textarea { max-width: 100%; width: 100%; box-sizing: border-box; }
+
+  /* ContatoForm — força wrapper menor e grids viram 1 coluna */
+  form,
+  form > div,
+  form .login-form-field {
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+  form > div[style*="grid"] {
+    display: flex !important;
+    flex-direction: column;
+    gap: 14px;
+  }
+  /* O wrapper do form do contato (div com padding 40px inline) */
+  section .container > .split > .reveal > div[style*="padding"] {
+    padding: 24px 18px !important;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+  /* Split em 2 colunas vira 1 coluna no mobile */
+  .split, .split.right-narrow, .split.left-narrow {
+    display: flex !important;
+    flex-direction: column;
+    gap: 24px;
+  }
 
   /* Tabelas e código viram scroll horizontal isolado */
   table, .comparison {
