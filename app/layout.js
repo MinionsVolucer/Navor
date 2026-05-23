@@ -6,8 +6,7 @@ export const metadata = {
   description:
     'Centros logísticos, fulfillment e distribuição operados por dados. Para empresas que tratam logística como vantagem competitiva.',
   icons: {
-    icon:
-      "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230A1F3D'/%3E%3Cpath d='M14 50V14h7l22 25V14h7v36h-7L21 25v25z' fill='%23FF6B1A'/%3E%3C/svg%3E",
+    icon: '/Imagens/navor-favicon.svg',
   },
 };
 
