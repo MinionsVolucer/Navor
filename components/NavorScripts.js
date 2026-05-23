@@ -232,9 +232,9 @@ export default function NavorScripts() {
           lockedAxis = adx > ady ? 'x' : 'y';
         }
         if (lockedAxis === 'x') {
-          // Gesto horizontal: rola o carrossel manualmente.
-          // preventDefault impede que o gesto também faça scroll vertical.
-          e.preventDefault();
+          // touch-action: pan-y já impede o navegador de rolar horizontalmente,
+          // então não precisamos preventDefault (mantém o listener passive,
+          // o que deixa o scroll vertical GPU-aceleradíssimo).
           el.scrollLeft -= (t.clientX - lastX);
           lastX = t.clientX;
         }
@@ -242,7 +242,7 @@ export default function NavorScripts() {
       };
 
       el.addEventListener('touchstart', onStart, { passive: true });
-      el.addEventListener('touchmove', onMove, { passive: false });
+      el.addEventListener('touchmove', onMove, { passive: true });
       el.addEventListener('touchend', reset, { passive: true });
       el.addEventListener('touchcancel', reset, { passive: true });
       carouselHandlers.push([el, onStart, onMove, reset]);

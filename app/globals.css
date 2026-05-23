@@ -2819,30 +2819,47 @@ footer.site-footer {
   .page-hero { padding: calc(var(--header-h) + 50px) 0 50px; }
   .page-hero h1 { font-size: clamp(28px, 8vw, 44px); }
 
+  /* Seção Cobertura Nacional inteira */
+  .coverage-inner { gap: 32px; }
+  .coverage-list-header .mono { font-size: 10px; letter-spacing: 0.04em; }
+
   /* Coverage hubs — layout 2 linhas (UF à esquerda, nome+tag empilhados) */
+  .coverage-hubs { gap: 8px; }
   .coverage-hub {
-    grid-template-columns: 38px minmax(0, 1fr);
+    grid-template-columns: 34px minmax(0, 1fr);
     grid-template-rows: auto auto;
-    gap: 2px 12px;
-    padding: 10px 12px;
+    gap: 2px 10px;
+    padding: 8px 10px;
     align-items: center;
+    max-width: 100%;
   }
-  .coverage-hub-uf { grid-row: 1 / 3; align-self: center; }
+  .coverage-hub-uf {
+    grid-row: 1 / 3;
+    align-self: center;
+    font-size: 11px;
+    padding: 5px 0;
+  }
   .coverage-hub-name {
     grid-column: 2;
     grid-row: 1;
     font-size: 13px;
     min-width: 0;
-    overflow-wrap: break-word;
+    overflow-wrap: anywhere;
+    word-break: break-word;
   }
   .coverage-hub-tag {
     grid-column: 2;
     grid-row: 2;
     justify-self: start;
     font-size: 9px;
-    padding: 2px 7px;
+    padding: 2px 6px;
+    letter-spacing: 0.04em;
   }
-  .coverage-list { padding: 24px 16px; }
+  .coverage-list {
+    padding: 20px 14px;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
 
   /* Mockup de plataforma — tabs decorativas removidas no mobile, fica só o status */
   .platform-screen { padding: 16px; }
