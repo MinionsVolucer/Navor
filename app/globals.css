@@ -2685,17 +2685,17 @@ footer.site-footer {
   .grid-4 {
     display: flex !important;
     flex-wrap: nowrap;
-    overflow-x: auto;
-    overflow-y: visible;
+    overflow-x: scroll;
+    overflow-y: hidden;
     gap: 16px;
-    padding: 4px 16px 16px;
+    padding: 28px 16px 36px;
     margin-left: -16px;
     margin-right: -16px;
-    scroll-snap-type: x mandatory;
-    scroll-padding: 16px;
-    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: 16px;
     scrollbar-width: none;
     touch-action: pan-x;
+    overscroll-behavior-y: auto;
     overscroll-behavior-x: contain;
   }
   .services-grid::-webkit-scrollbar,
