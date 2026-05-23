@@ -28,7 +28,7 @@ export default function Page() {
               <li>Faturamento, NFs e CT-es disponíveis</li>
             </ul>
 
-            <div style={{ marginTop: 36, padding: 20, background: 'rgba(0,0,0,.3)', border: '1px solid rgba(255,255,255,.06)', borderRadius: 12 }}>
+            <div style={{ marginTop: 36, padding: 20, background: 'rgba(0,0,0,.3)', border: '1px solid rgba(0,0,0,.5)', borderRadius: 12 }}>
               <div style={{ fontSize: 11, color: 'var(--ciano)', fontWeight: 600, letterSpacing: '.08em', marginBottom: 8 }}>⚡ NOVIDADE</div>
               <div style={{ fontSize: 14, color: 'var(--cinza-claro)', lineHeight: 1.6 }}>Navor OS v3.2 disponível com nova visualização de mapa em tempo real e exportação de dados em formato Parquet.</div>
             </div>
@@ -39,7 +39,7 @@ export default function Page() {
             <p>Use seu e-mail corporativo cadastrado.</p>
             <LoginForm />
 
-            <div style={{ marginTop: 32, paddingTop: 24, borderTop: '1px solid rgba(255,255,255,.06)', fontSize: 13, color: 'var(--cinza-med)', textAlign: 'center' }}>
+            <div style={{ marginTop: 32, paddingTop: 24, borderTop: '1px solid rgba(0,0,0,.5)', fontSize: 13, color: 'var(--cinza-med)', textAlign: 'center' }}>
               Ainda não é cliente? <Link href="/contato" style={{ color: 'var(--ciano)', fontWeight: 600 }}>Fale com vendas</Link>
             </div>
           </div>

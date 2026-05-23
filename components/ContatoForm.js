@@ -7,7 +7,7 @@ export default function ContatoForm() {
   };
 
   return (
-    <div style={{ background: 'var(--grafite-2)', border: '1px solid rgba(255,255,255,.06)', borderRadius: 24, padding: 40 }}>
+    <div style={{ background: 'var(--grafite-2)', border: '1px solid rgba(0,0,0,.5)', borderRadius: 24, padding: 40 }}>
       <h2 style={{ fontSize: 24, marginBottom: 8 }}>Solicite uma análise</h2>
       <p style={{ fontSize: 14, color: 'var(--cinza-med)', marginBottom: 28 }}>Resposta garantida em até 4 horas úteis. Análise inicial sem custo.</p>
       <form onSubmit={onSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
@@ -25,7 +25,7 @@ export default function ContatoForm() {
         </div>
         <div className="login-form-field">
           <label>Volume mensal estimado*</label>
-          <select required defaultValue="" style={{ fontFamily: 'inherit', fontSize: 15, padding: '14px 16px', background: 'var(--grafite)', border: '1px solid rgba(255,255,255,.08)', borderRadius: 12, color: 'var(--branco)' }}>
+          <select required defaultValue="" style={{ fontFamily: 'inherit', fontSize: 15, padding: '14px 16px', background: 'var(--grafite)', border: '1px solid rgba(0,0,0,.55)', borderRadius: 12, color: 'var(--branco)' }}>
             <option value="">Selecione</option>
             <option>Até 5.000 pedidos</option>
             <option>5.000 a 30.000</option>
@@ -36,7 +36,7 @@ export default function ContatoForm() {
         </div>
         <div className="login-form-field">
           <label>Vertical / setor*</label>
-          <select required defaultValue="" style={{ fontFamily: 'inherit', fontSize: 15, padding: '14px 16px', background: 'var(--grafite)', border: '1px solid rgba(255,255,255,.08)', borderRadius: 12, color: 'var(--branco)' }}>
+          <select required defaultValue="" style={{ fontFamily: 'inherit', fontSize: 15, padding: '14px 16px', background: 'var(--grafite)', border: '1px solid rgba(0,0,0,.55)', borderRadius: 12, color: 'var(--branco)' }}>
             <option value="">Selecione</option>
             <option>E-commerce / D2C</option>
             <option>Indústria farma</option>

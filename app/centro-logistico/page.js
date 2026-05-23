@@ -88,7 +88,7 @@ export default function Page() {
                   <div className="dash-stat"><div className="dash-stat-label">DOCAS ATIVAS</div><div className="dash-stat-value">28/32</div></div>
                   <div className="dash-stat"><div className="dash-stat-label">PEDIDOS HOJE</div><div className="dash-stat-value">9.142</div></div>
                 </div>
-                <div style={{ background: 'rgba(0,0,0,.3)', borderRadius: 12, padding: 16, border: '1px solid rgba(255,255,255,.05)' }}>
+                <div style={{ background: 'rgba(0,0,0,.3)', borderRadius: 12, padding: 16, border: '1px solid rgba(0,0,0,.5)' }}>
                   <div style={{ fontSize: 11, color: 'var(--cinza-med)', textTransform: 'uppercase', letterSpacing: '.08em', fontWeight: 600, marginBottom: 12 }}>CAPACIDADES ATIVAS</div>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: 10, fontFamily: 'JetBrains Mono,monospace', fontSize: 12 }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between' }}><span style={{ color: 'var(--cinza-med)' }}>picking_voice</span><span style={{ color: 'var(--verde)' }}>● ATIVO</span></div>

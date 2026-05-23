@@ -117,7 +117,7 @@ export default function Page() {
             </div>
           </div>
 
-          <div style={{ marginTop: 32, padding: 32, background: 'var(--grafite-2)', border: '1px solid rgba(255,255,255,.05)', borderRadius: 20 }}>
+          <div style={{ marginTop: 32, padding: 32, background: 'var(--grafite-2)', border: '1px solid rgba(0,0,0,.5)', borderRadius: 20 }}>
             <h4 style={{ marginBottom: 14, fontSize: 16 }}>Outros hubs operacionais</h4>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: 14, fontFamily: 'JetBrains Mono,monospace', fontSize: 12, color: 'var(--cinza-claro)' }}>
               <div>• Duque de Caxias/RJ</div>

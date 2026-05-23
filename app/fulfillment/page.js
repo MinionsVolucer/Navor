@@ -107,10 +107,10 @@ export default function Page() {
                 <li>✓ App Navor "invisível" você nunca aparece</li>
               </ul>
             </div>
-            <div className="reveal" style={{ background: 'linear-gradient(135deg, rgba(15,42,82,.95), rgba(10,31,61,.86)), var(--img-fulfillment) center/cover no-repeat', borderRadius: 24, padding: 48, border: '1px solid rgba(255,255,255,.08)', position: 'relative', overflow: 'hidden' }}>
+            <div className="reveal" style={{ background: 'linear-gradient(135deg, rgba(15,42,82,.95), rgba(10,31,61,.86)), var(--img-fulfillment) center/cover no-repeat', borderRadius: 24, padding: 48, border: '1px solid rgba(0,0,0,.55)', position: 'relative', overflow: 'hidden' }}>
               <div style={{ display: 'none' }}></div>
               <div style={{ position: 'relative', zIndex: 1 }}>
-                <div style={{ background: 'rgba(0,0,0,.4)', padding: 24, borderRadius: 16, marginBottom: 16, fontFamily: 'JetBrains Mono,monospace', fontSize: 12, lineHeight: 1.8, color: 'var(--cinza-claro)', border: '1px solid rgba(255,255,255,.05)' }}>
+                <div style={{ background: 'rgba(0,0,0,.4)', padding: 24, borderRadius: 16, marginBottom: 16, fontFamily: 'JetBrains Mono,monospace', fontSize: 12, lineHeight: 1.8, color: 'var(--cinza-claro)', border: '1px solid rgba(0,0,0,.5)' }}>
                   <div style={{ color: 'var(--cinza-med)' }}>// EMAIL DE EXPEDIÇÃO</div>
                   <div>De: <span style={{ color: 'var(--ciano)' }}>pedidos@SUA-MARCA.com</span></div>
                   <div>Para: <span style={{ color: 'var(--branco)' }}>cliente@email.com</span></div>
@@ -118,7 +118,7 @@ export default function Page() {
                   <div style={{ marginTop: 12, color: 'var(--cinza-med)' }}>// Logo Navor: NUNCA aparece</div>
                   <div style={{ color: 'var(--verde)' }}>✓ Operação invisível</div>
                 </div>
-                <div style={{ background: 'rgba(0,0,0,.4)', padding: 24, borderRadius: 16, fontFamily: 'JetBrains Mono,monospace', fontSize: 12, lineHeight: 1.8, color: 'var(--cinza-claro)', border: '1px solid rgba(255,255,255,.05)' }}>
+                <div style={{ background: 'rgba(0,0,0,.4)', padding: 24, borderRadius: 16, fontFamily: 'JetBrains Mono,monospace', fontSize: 12, lineHeight: 1.8, color: 'var(--cinza-claro)', border: '1px solid rgba(0,0,0,.5)' }}>
                   <div style={{ color: 'var(--cinza-med)' }}>// TRACKING PAGE</div>
                   <div>URL: <span style={{ color: 'var(--ciano)' }}>track.SUA-MARCA.com/29478</span></div>
                   <div style={{ color: 'var(--branco)' }}>Logo: SUA-MARCA</div>

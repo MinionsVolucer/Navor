@@ -110,7 +110,7 @@ export default function Page() {
                   <div className="dash-stat"><div className="dash-stat-label">ERRO</div><div className="dash-stat-value">0,04<span style={{ fontSize: 14, color: 'var(--cinza-med)' }}>%</span></div></div>
                   <div className="dash-stat"><div className="dash-stat-label">AGVs</div><div className="dash-stat-value">24/24</div></div>
                 </div>
-                <div style={{ background: 'rgba(0,0,0,.3)', padding: 14, borderRadius: 12, border: '1px solid rgba(255,255,255,.05)' }}>
+                <div style={{ background: 'rgba(0,0,0,.3)', padding: 14, borderRadius: 12, border: '1px solid rgba(0,0,0,.5)' }}>
                   <div style={{ fontSize: 11, color: 'var(--cinza-med)', letterSpacing: '.08em', textTransform: 'uppercase', fontWeight: 600, marginBottom: 10 }}>FILA DE ORDENS · LIVE</div>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: 8, fontFamily: 'JetBrains Mono,monospace', fontSize: 11 }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', padding: 8, background: 'rgba(0,184,113,.06)', borderRadius: 6 }}><span>ORD-29478 · 14 itens</span><span style={{ color: 'var(--verde)' }}>PICK ✓</span></div>
