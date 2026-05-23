@@ -197,64 +197,8 @@ export default function NavorScripts() {
       });
     }
 
-    // ---- Carousel touch direction lock (mobile) ----
-    // Estratégia: o carrossel tem `touch-action: pan-y` → o navegador SEMPRE
-    // delega o gesto vertical pra rolagem nativa da página, sem JS interferir.
-    // Para o gesto horizontal, detectamos a intenção nos primeiros ~5px e,
-    // se for lateral, scrollamos o carrossel manualmente via scrollLeft.
-    const carouselSelectors = [
-      '.services-grid', '.cases-grid', '.diff-grid', '.coverage-stats',
-      '.trusted-grid', '.process-steps', '.hub-list', '.grid-3', '.grid-4',
-    ];
-    const carousels = document.querySelectorAll(carouselSelectors.join(','));
-    const carouselHandlers = [];
-    carousels.forEach((el) => {
-      let startX = 0, startY = 0, lastX = 0, lockedAxis = null;
-
-      const reset = () => {
-        lockedAxis = null;
-      };
-
-      const onStart = (e) => {
-        if (!e.touches || e.touches.length !== 1) return;
-        startX = lastX = e.touches[0].clientX;
-        startY = e.touches[0].clientY;
-        lockedAxis = null;
-      };
-
-      const onMove = (e) => {
-        if (!e.touches || e.touches.length !== 1) return;
-        const t = e.touches[0];
-        if (lockedAxis === null) {
-          const adx = Math.abs(t.clientX - startX);
-          const ady = Math.abs(t.clientY - startY);
-          if (adx < 5 && ady < 5) return;
-          lockedAxis = adx > ady ? 'x' : 'y';
-        }
-        if (lockedAxis === 'x') {
-          // touch-action: pan-y já impede o navegador de rolar horizontalmente,
-          // então não precisamos preventDefault (mantém o listener passive,
-          // o que deixa o scroll vertical GPU-aceleradíssimo).
-          el.scrollLeft -= (t.clientX - lastX);
-          lastX = t.clientX;
-        }
-        // Se 'y', deixa o gesto passar pro browser (rolagem nativa da página).
-      };
-
-      el.addEventListener('touchstart', onStart, { passive: true });
-      el.addEventListener('touchmove', onMove, { passive: true });
-      el.addEventListener('touchend', reset, { passive: true });
-      el.addEventListener('touchcancel', reset, { passive: true });
-      carouselHandlers.push([el, onStart, onMove, reset]);
-    });
-    cleanups.push(() => {
-      carouselHandlers.forEach(([el, s, m, r]) => {
-        el.removeEventListener('touchstart', s);
-        el.removeEventListener('touchmove', m);
-        el.removeEventListener('touchend', r);
-        el.removeEventListener('touchcancel', r);
-      });
-    });
+    // Carrosséis: nada de JS aqui. CSS faz o trabalho com overflow-x: auto
+    // (horizontal scrollable) + overflow-y: hidden (vertical bubbles to page).
 
     return () => {
       cleanups.forEach((fn) => fn());

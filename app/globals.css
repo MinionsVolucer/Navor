@@ -2694,8 +2694,7 @@ footer.site-footer {
     scroll-snap-type: x proximity;
     scroll-padding-inline: 16px;
     scrollbar-width: none;
-    touch-action: pan-y;
-    overscroll-behavior: contain;
+    overscroll-behavior-x: contain;
   }
   .services-grid::-webkit-scrollbar,
   .cases-grid::-webkit-scrollbar,
@@ -2820,7 +2819,23 @@ footer.site-footer {
   .page-hero h1 { font-size: clamp(28px, 8vw, 44px); }
 
   /* Seção Cobertura Nacional inteira */
-  .coverage-inner { gap: 32px; }
+  #cobertura,
+  #cobertura .container,
+  #cobertura .coverage-inner,
+  #cobertura .coverage-inner > *,
+  #cobertura .coverage-list,
+  #cobertura .coverage-list * {
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+  #cobertura p,
+  #cobertura h2 {
+    max-width: 100% !important;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+  .coverage-inner { gap: 32px; grid-template-columns: minmax(0, 1fr) !important; }
   .coverage-list-header .mono { font-size: 10px; letter-spacing: 0.04em; }
 
   /* Coverage hubs — layout 2 linhas (UF à esquerda, nome+tag empilhados) */
