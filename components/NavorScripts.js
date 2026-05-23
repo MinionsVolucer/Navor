@@ -198,10 +198,10 @@ export default function NavorScripts() {
     }
 
     // ---- Carousel touch direction lock (mobile) ----
-    // Carrosséis horizontais com overflow-x: scroll capturam o gesto vertical
-    // do dedo. Aqui detectamos a intenção do gesto nos primeiros ~4px e, se
-    // for vertical, desativamos o overflow horizontal do carrossel para que
-    // o navegador entregue o gesto pro scroll nativo da página.
+    // Estratégia: o carrossel tem `touch-action: pan-y` → o navegador SEMPRE
+    // delega o gesto vertical pra rolagem nativa da página, sem JS interferir.
+    // Para o gesto horizontal, detectamos a intenção nos primeiros ~5px e,
+    // se for lateral, scrollamos o carrossel manualmente via scrollLeft.
     const carouselSelectors = [
       '.services-grid', '.cases-grid', '.diff-grid', '.coverage-stats',
       '.trusted-grid', '.process-steps', '.hub-list', '.grid-3', '.grid-4',
@@ -209,45 +209,43 @@ export default function NavorScripts() {
     const carousels = document.querySelectorAll(carouselSelectors.join(','));
     const carouselHandlers = [];
     carousels.forEach((el) => {
-      let startX = 0, startY = 0, lockedAxis = null;
+      let startX = 0, startY = 0, lastX = 0, lockedAxis = null;
 
-      const restore = () => {
-        el.style.overflowX = '';
-        el.style.touchAction = '';
+      const reset = () => {
         lockedAxis = null;
       };
 
       const onStart = (e) => {
         if (!e.touches || e.touches.length !== 1) return;
-        startX = e.touches[0].clientX;
+        startX = lastX = e.touches[0].clientX;
         startY = e.touches[0].clientY;
         lockedAxis = null;
-        el.style.overflowX = '';
-        el.style.touchAction = '';
       };
 
       const onMove = (e) => {
         if (!e.touches || e.touches.length !== 1) return;
-        if (lockedAxis !== null) return;
-        const adx = Math.abs(e.touches[0].clientX - startX);
-        const ady = Math.abs(e.touches[0].clientY - startY);
-        if (adx < 4 && ady < 4) return;
-        if (ady > adx) {
-          lockedAxis = 'y';
-          // Desativa o scroll horizontal do carrossel — o gesto vertical
-          // passa direto pro body e a página rola nativamente.
-          el.style.overflowX = 'hidden';
-          el.style.touchAction = 'pan-y';
-        } else {
-          lockedAxis = 'x';
+        const t = e.touches[0];
+        if (lockedAxis === null) {
+          const adx = Math.abs(t.clientX - startX);
+          const ady = Math.abs(t.clientY - startY);
+          if (adx < 5 && ady < 5) return;
+          lockedAxis = adx > ady ? 'x' : 'y';
         }
+        if (lockedAxis === 'x') {
+          // Gesto horizontal: rola o carrossel manualmente.
+          // preventDefault impede que o gesto também faça scroll vertical.
+          e.preventDefault();
+          el.scrollLeft -= (t.clientX - lastX);
+          lastX = t.clientX;
+        }
+        // Se 'y', deixa o gesto passar pro browser (rolagem nativa da página).
       };
 
       el.addEventListener('touchstart', onStart, { passive: true });
-      el.addEventListener('touchmove', onMove, { passive: true });
-      el.addEventListener('touchend', restore, { passive: true });
-      el.addEventListener('touchcancel', restore, { passive: true });
-      carouselHandlers.push([el, onStart, onMove, restore]);
+      el.addEventListener('touchmove', onMove, { passive: false });
+      el.addEventListener('touchend', reset, { passive: true });
+      el.addEventListener('touchcancel', reset, { passive: true });
+      carouselHandlers.push([el, onStart, onMove, reset]);
     });
     cleanups.push(() => {
       carouselHandlers.forEach(([el, s, m, r]) => {

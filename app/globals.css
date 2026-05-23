@@ -2685,7 +2685,7 @@ footer.site-footer {
   .grid-4 {
     display: flex !important;
     flex-wrap: nowrap;
-    overflow-x: scroll;
+    overflow-x: auto;
     overflow-y: hidden;
     gap: 16px;
     padding: 28px 16px 36px;
@@ -2694,9 +2694,8 @@ footer.site-footer {
     scroll-snap-type: x proximity;
     scroll-padding-inline: 16px;
     scrollbar-width: none;
-    touch-action: pan-x;
-    overscroll-behavior-y: auto;
-    overscroll-behavior-x: contain;
+    touch-action: pan-y;
+    overscroll-behavior: contain;
   }
   .services-grid::-webkit-scrollbar,
   .cases-grid::-webkit-scrollbar,
@@ -2820,9 +2819,30 @@ footer.site-footer {
   .page-hero { padding: calc(var(--header-h) + 50px) 0 50px; }
   .page-hero h1 { font-size: clamp(28px, 8vw, 44px); }
 
-  /* Coverage hubs em coluna única */
-  .coverage-hub { grid-template-columns: 36px 1fr auto; gap: 10px; padding: 10px 12px; }
-  .coverage-hub-name { font-size: 13px; }
+  /* Coverage hubs — layout 2 linhas (UF à esquerda, nome+tag empilhados) */
+  .coverage-hub {
+    grid-template-columns: 38px minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    gap: 2px 12px;
+    padding: 10px 12px;
+    align-items: center;
+  }
+  .coverage-hub-uf { grid-row: 1 / 3; align-self: center; }
+  .coverage-hub-name {
+    grid-column: 2;
+    grid-row: 1;
+    font-size: 13px;
+    min-width: 0;
+    overflow-wrap: break-word;
+  }
+  .coverage-hub-tag {
+    grid-column: 2;
+    grid-row: 2;
+    justify-self: start;
+    font-size: 9px;
+    padding: 2px 7px;
+  }
+  .coverage-list { padding: 24px 16px; }
 
   /* Mockup de plataforma — tabs decorativas removidas no mobile, fica só o status */
   .platform-screen { padding: 16px; }
