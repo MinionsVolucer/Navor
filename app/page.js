@@ -94,13 +94,25 @@ export default function HomePage() {
       <section className="trusted">
         <div className="container">
           <div className="trusted-label">EMPRESAS QUE OPERAM COM A NAVOR</div>
-          <div className="trusted-grid">
-            <div className="trusted-logo">VEKTRA INDÚSTRIA</div>
-            <div className="trusted-logo">NORDA E-COMM</div>
-            <div className="trusted-logo">ATLÂNTIDA FARMA</div>
-            <div className="trusted-logo">METRIX RETAIL</div>
-            <div className="trusted-logo">FUSION FOODS</div>
-            <div className="trusted-logo">ÂMBAR D2C</div>
+          <div className="trusted-marquee">
+            <div className="trusted-track">
+              <div className="trusted-logo"><img src="/Imagens/navor-logo.svg" alt="Vektra Indústria" /></div>
+              <div className="trusted-logo"><img src="/Imagens/navor-logo.svg" alt="Norda E-Comm" /></div>
+              <div className="trusted-logo"><img src="/Imagens/navor-logo.svg" alt="Atlântida Farma" /></div>
+              <div className="trusted-logo"><img src="/Imagens/navor-logo.svg" alt="Metrix Retail" /></div>
+              <div className="trusted-logo"><img src="/Imagens/navor-logo.svg" alt="Fusion Foods" /></div>
+              <div className="trusted-logo"><img src="/Imagens/navor-logo.svg" alt="Âmbar D2C" /></div>
+              <div className="trusted-logo"><img src="/Imagens/navor-logo.svg" alt="Cliente 7" /></div>
+              <div className="trusted-logo"><img src="/Imagens/navor-logo.svg" alt="Cliente 8" /></div>
+              <div className="trusted-logo" aria-hidden="true"><img src="/Imagens/navor-logo.svg" alt="" /></div>
+              <div className="trusted-logo" aria-hidden="true"><img src="/Imagens/navor-logo.svg" alt="" /></div>
+              <div className="trusted-logo" aria-hidden="true"><img src="/Imagens/navor-logo.svg" alt="" /></div>
+              <div className="trusted-logo" aria-hidden="true"><img src="/Imagens/navor-logo.svg" alt="" /></div>
+              <div className="trusted-logo" aria-hidden="true"><img src="/Imagens/navor-logo.svg" alt="" /></div>
+              <div className="trusted-logo" aria-hidden="true"><img src="/Imagens/navor-logo.svg" alt="" /></div>
+              <div className="trusted-logo" aria-hidden="true"><img src="/Imagens/navor-logo.svg" alt="" /></div>
+              <div className="trusted-logo" aria-hidden="true"><img src="/Imagens/navor-logo.svg" alt="" /></div>
+            </div>
           </div>
         </div>
       </section>
