@@ -99,22 +99,22 @@ export default function HomePage() {
           <div className="trusted-label">EMPRESAS QUE OPERAM COM A NAVOR</div>
           <div className="trusted-marquee">
             <div className="trusted-track">
-              <div className="trusted-logo"><img src="/Imagens/navor-logo.svg" alt="Vektra Indústria" /></div>
-              <div className="trusted-logo"><img src="/Imagens/navor-logo.svg" alt="Norda E-Comm" /></div>
-              <div className="trusted-logo"><img src="/Imagens/navor-logo.svg" alt="Atlântida Farma" /></div>
-              <div className="trusted-logo"><img src="/Imagens/navor-logo.svg" alt="Metrix Retail" /></div>
-              <div className="trusted-logo"><img src="/Imagens/navor-logo.svg" alt="Fusion Foods" /></div>
-              <div className="trusted-logo"><img src="/Imagens/navor-logo.svg" alt="Âmbar D2C" /></div>
-              <div className="trusted-logo"><img src="/Imagens/navor-logo.svg" alt="Cliente 7" /></div>
-              <div className="trusted-logo"><img src="/Imagens/navor-logo.svg" alt="Cliente 8" /></div>
-              <div className="trusted-logo" aria-hidden="true"><img src="/Imagens/navor-logo.svg" alt="" /></div>
-              <div className="trusted-logo" aria-hidden="true"><img src="/Imagens/navor-logo.svg" alt="" /></div>
-              <div className="trusted-logo" aria-hidden="true"><img src="/Imagens/navor-logo.svg" alt="" /></div>
-              <div className="trusted-logo" aria-hidden="true"><img src="/Imagens/navor-logo.svg" alt="" /></div>
-              <div className="trusted-logo" aria-hidden="true"><img src="/Imagens/navor-logo.svg" alt="" /></div>
-              <div className="trusted-logo" aria-hidden="true"><img src="/Imagens/navor-logo.svg" alt="" /></div>
-              <div className="trusted-logo" aria-hidden="true"><img src="/Imagens/navor-logo.svg" alt="" /></div>
-              <div className="trusted-logo" aria-hidden="true"><img src="/Imagens/navor-logo.svg" alt="" /></div>
+              <div className="trusted-logo"><img src="/Imagens/navor-logo.svg" alt="Vektra Indústria" width="170" height="36" loading="lazy" /></div>
+              <div className="trusted-logo"><img src="/Imagens/navor-logo.svg" alt="Norda E-Comm" width="170" height="36" loading="lazy" /></div>
+              <div className="trusted-logo"><img src="/Imagens/navor-logo.svg" alt="Atlântida Farma" width="170" height="36" loading="lazy" /></div>
+              <div className="trusted-logo"><img src="/Imagens/navor-logo.svg" alt="Metrix Retail" width="170" height="36" loading="lazy" /></div>
+              <div className="trusted-logo"><img src="/Imagens/navor-logo.svg" alt="Fusion Foods" width="170" height="36" loading="lazy" /></div>
+              <div className="trusted-logo"><img src="/Imagens/navor-logo.svg" alt="Âmbar D2C" width="170" height="36" loading="lazy" /></div>
+              <div className="trusted-logo"><img src="/Imagens/navor-logo.svg" alt="Cliente 7" width="170" height="36" loading="lazy" /></div>
+              <div className="trusted-logo"><img src="/Imagens/navor-logo.svg" alt="Cliente 8" width="170" height="36" loading="lazy" /></div>
+              <div className="trusted-logo" aria-hidden="true"><img src="/Imagens/navor-logo.svg" alt="" width="170" height="36" loading="lazy" /></div>
+              <div className="trusted-logo" aria-hidden="true"><img src="/Imagens/navor-logo.svg" alt="" width="170" height="36" loading="lazy" /></div>
+              <div className="trusted-logo" aria-hidden="true"><img src="/Imagens/navor-logo.svg" alt="" width="170" height="36" loading="lazy" /></div>
+              <div className="trusted-logo" aria-hidden="true"><img src="/Imagens/navor-logo.svg" alt="" width="170" height="36" loading="lazy" /></div>
+              <div className="trusted-logo" aria-hidden="true"><img src="/Imagens/navor-logo.svg" alt="" width="170" height="36" loading="lazy" /></div>
+              <div className="trusted-logo" aria-hidden="true"><img src="/Imagens/navor-logo.svg" alt="" width="170" height="36" loading="lazy" /></div>
+              <div className="trusted-logo" aria-hidden="true"><img src="/Imagens/navor-logo.svg" alt="" width="170" height="36" loading="lazy" /></div>
+              <div className="trusted-logo" aria-hidden="true"><img src="/Imagens/navor-logo.svg" alt="" width="170" height="36" loading="lazy" /></div>
             </div>
           </div>
         </div>
@@ -185,15 +185,15 @@ export default function HomePage() {
               <div className="platform-features">
                 <div className="feature-item">
                   <div className="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" /></svg></div>
-                  <div className="feature-text"><h4>Visibilidade em tempo real</h4><p>Telemetria atualizada a cada 15 segundos. ETA dinâmico com base em trânsito, clima e janela.</p></div>
+                  <div className="feature-text"><h3>Visibilidade em tempo real</h3><p>Telemetria atualizada a cada 15 segundos. ETA dinâmico com base em trânsito, clima e janela.</p></div>
                 </div>
                 <div className="feature-item">
                   <div className="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="16 18 22 12 16 6" /><polyline points="8 6 2 12 8 18" /></svg></div>
-                  <div className="feature-text"><h4>Integração API-first</h4><p>OpenAPI 3.1, autenticação OAuth2, webhooks idempotentes. Conecte em horas não em meses.</p></div>
+                  <div className="feature-text"><h3>Integração API-first</h3><p>OpenAPI 3.1, autenticação OAuth2, webhooks idempotentes. Conecte em horas não em meses.</p></div>
                 </div>
                 <div className="feature-item">
                   <div className="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><line x1="18" y1="20" x2="18" y2="10" /><line x1="12" y1="20" x2="12" y2="4" /><line x1="6" y1="20" x2="6" y2="14" /></svg></div>
-                  <div className="feature-text"><h4>Business intelligence nativo</h4><p>Dashboards executivos, export em CSV/Parquet, conexão direta com Looker, Power BI e Tableau.</p></div>
+                  <div className="feature-text"><h3>Business intelligence nativo</h3><p>Dashboards executivos, export em CSV/Parquet, conexão direta com Looker, Power BI e Tableau.</p></div>
                 </div>
               </div>
 
@@ -269,7 +269,7 @@ export default function HomePage() {
                 <div className="dv5-col-num">01</div>
                 <div className="dv5-col-vertical">TECNOLOGIA</div>
                 <div className="dv5-col-body">
-                  <h4>Plataforma proprietária</h4>
+                  <h3>Plataforma proprietária</h3>
                   <p>WMS, TMS, OMS e BI unificados. APIs RESTful, webhooks e SDKs oficiais em Node.js e Python.</p>
                 </div>
               </div>
@@ -279,7 +279,7 @@ export default function HomePage() {
                 <div className="dv5-col-num">02</div>
                 <div className="dv5-col-vertical">VISIBILIDADE</div>
                 <div className="dv5-col-body">
-                  <h4>Rastreamento em 15s</h4>
+                  <h3>Rastreamento em 15s</h3>
                   <p>Telemetria contínua e ETA dinâmico recalculado por trânsito e clima, com tracking white-label.</p>
                 </div>
               </div>
@@ -289,7 +289,7 @@ export default function HomePage() {
                 <div className="dv5-col-num">03</div>
                 <div className="dv5-col-vertical">AUTOMAÇÃO</div>
                 <div className="dv5-col-body">
-                  <h4>Armazém automatizado</h4>
+                  <h3>Armazém automatizado</h3>
                   <p>Picking por luz e voz, AGVs em hubs flagship, sorter automático e drones de inventário.</p>
                 </div>
               </div>
@@ -299,7 +299,7 @@ export default function HomePage() {
                 <div className="dv5-col-num">04</div>
                 <div className="dv5-col-vertical">OPERAÇÃO 24/7</div>
                 <div className="dv5-col-body">
-                  <h4>Torre de controle</h4>
+                  <h3>Torre de controle</h3>
                   <p>Equipe própria monitorando exceções, com SLA de resposta a anomalias em menos de 5 minutos.</p>
                 </div>
               </div>
@@ -309,7 +309,7 @@ export default function HomePage() {
                 <div className="dv5-col-num">05</div>
                 <div className="dv5-col-vertical">EFICIÊNCIA</div>
                 <div className="dv5-col-body">
-                  <h4>8 KPIs contratuais</h4>
+                  <h3>8 KPIs contratuais</h3>
                   <p>OTIF, OCT, ODD, acurácia, custo por pedido, lead time, reverso e NPS reportados mensalmente.</p>
                 </div>
               </div>
@@ -319,7 +319,7 @@ export default function HomePage() {
                 <div className="dv5-col-num">06</div>
                 <div className="dv5-col-vertical">CUSTOMIZAÇÃO</div>
                 <div className="dv5-col-body">
-                  <h4>Squad por vertical</h4>
+                  <h3>Squad por vertical</h3>
                   <p>Time dedicado para farma, alimentos, eletrônicos, fashion e D2C com onboarding em 60 dias.</p>
                 </div>
               </div>
