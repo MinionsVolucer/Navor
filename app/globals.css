@@ -4482,3 +4482,22 @@ section.diff-section::before {
   }
   .cookie-fab svg { width: 20px; height: 20px; }
 }
+
+/* ============================================================
+   Mobile grid overrides — beat inline gridTemplateColumns styles
+   on .milestones / .principles / .stat-strip used by pages that
+   force a fixed column count at desktop (which breaks small screens).
+   ============================================================ */
+@media (max-width: 720px) {
+  .milestones { grid-template-columns: 1fr !important; }
+}
+@media (max-width: 960px) {
+  .principles { grid-template-columns: repeat(2, 1fr) !important; }
+}
+@media (max-width: 600px) {
+  .principles { grid-template-columns: 1fr !important; }
+  .stat-strip { grid-template-columns: repeat(2, 1fr) !important; padding: 22px 18px; }
+}
+@media (max-width: 420px) {
+  .stat-strip { gap: 18px 16px; }
+}
