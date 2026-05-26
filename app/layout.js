@@ -1,5 +1,6 @@
 import './globals.css';
 import NavorScripts from '@/components/NavorScripts';
+import CookieConsent from '@/components/CookieConsent';
 import { siteConfig } from '@/shared/config/site';
 import { JsonLd } from '@/shared/seo/JsonLd';
 import { organizationSchema, websiteSchema } from '@/shared/seo/schema';
@@ -71,6 +72,7 @@ export default function RootLayout({ children }) {
           }}
         />
         {children}
+        <CookieConsent />
         <NavorScripts />
       </body>
     </html>
