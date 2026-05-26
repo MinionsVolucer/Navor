@@ -15,5 +15,23 @@
   },
   "devDependencies": {
     "sharp": "^0.34.5"
+  },
+  "browserslist": {
+    "production": [
+      "chrome >= 90",
+      "edge >= 90",
+      "firefox >= 90",
+      "safari >= 15",
+      "ios_saf >= 15",
+      "and_chr >= 90",
+      "samsung >= 16",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 1 chrome version",
+      "last 1 firefox version",
+      "last 1 safari version"
+    ]
   }
 }
