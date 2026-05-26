@@ -2,10 +2,13 @@ import Link from 'next/link';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 
-export const metadata = {
-  title: 'Distribuição & Last Mile Navor',
+import { buildPageMetadata } from '@/shared/seo/metadata';
+
+export const metadata = buildPageMetadata({
+  title: 'Distribuição & Last Mile',
   description: 'Distribuição e last mile Navor: frota dedicada, ETA dinâmico em 15s, cobertura nacional. SLA contratual de OTIF ≥ 98%.',
-};
+  path: '/distribuicao',
+});
 
 export default function Page() {
   return (
@@ -36,11 +39,13 @@ export default function Page() {
 
       <section>
         <div className="container">
-          <div className="grid-4">
-            <div className="stat-box reveal"><div className="stat-num">98,5<span className="unit">%</span></div><div className="stat-label">OTIF contratual mínimo</div></div>
-            <div className="stat-box reveal"><div className="stat-num">15<span className="unit">s</span></div><div className="stat-label">Atualização de posição</div></div>
-            <div className="stat-box reveal"><div className="stat-num">820<span className="unit">+</span></div><div className="stat-label">Veículos na frota</div></div>
-            <div className="stat-box reveal"><div className="stat-num">27</div><div className="stat-label">UFs atendidas</div></div>
+          <div className="reveal" style={{ maxWidth: 920, margin: '0 auto' }}>
+            <div className="stat-strip" style={{ gridTemplateColumns: 'repeat(4, 1fr)' }}>
+              <div><div className="stat-strip-num">98,5<span className="unit">%</span></div><div className="stat-strip-label">OTIF contratual mínimo</div></div>
+              <div><div className="stat-strip-num">15<span className="unit">s</span></div><div className="stat-strip-label">Atualização de posição</div></div>
+              <div><div className="stat-strip-num">820<span className="unit">+</span></div><div className="stat-strip-label">Veículos na frota</div></div>
+              <div><div className="stat-strip-num">27</div><div className="stat-strip-label">UFs atendidas</div></div>
+            </div>
           </div>
         </div>
       </section>
@@ -53,12 +58,33 @@ export default function Page() {
           </div>
 
           <div className="grid-3">
-            <div className="card reveal"><div className="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="10" /><path d="M12 2v20M2 12h20" /></svg></div><h3>Transferência interestadual</h3><p>Cavalos mecânicos Scania R450 e Volvo FH cobrem corredores nacionais. Comboios noturnos entre hubs para reduzir lead time.</p></div>
-            <div className="card reveal"><div className="card-icon cyan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="6" cy="18" r="2" /><circle cx="18" cy="18" r="2" /><path d="M2 18V8a1 1 0 0 1 1-1h11v11M14 9h4l4 4v5h-2" /></svg></div><h3>Distribuição regional</h3><p>Trucks 8t e 14t para distribuição capilar dentro de cada região. Janelas de entrega B2B respeitadas com SLA.</p></div>
-            <div className="card reveal"><div className="card-icon" style={{ background: 'rgba(255,107,26,.1)', color: 'var(--laranja)' }}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="3" y="3" width="18" height="18" rx="2" /><circle cx="12" cy="13" r="4" /></svg></div><h3>Last mile urbano</h3><p>VUC 3t e vans elétricas em grandes centros. Janelas de 2h, entregas escolhidas pelo destinatário, foto de comprovação.</p></div>
-            <div className="card reveal"><div className="card-icon green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M3 3h18v18H3zM3 9h18M9 21V9" /></svg></div><h3>Cross-docking</h3><p>Carga não fica armazenada entra e sai no mesmo hub em até 6 horas. Para fluxos contínuos de alta cadência.</p></div>
-            <div className="card reveal"><div className="card-icon cyan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" /></svg></div><h3>Same-day em SP/RJ/BH</h3><p>Pedido até 11h sai e chega no mesmo dia em capitais selecionadas. Para D2C premium e marketplaces top-tier.</p></div>
-            <div className="card reveal"><div className="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" /></svg></div><h3>Madrugada B2B</h3><p>Entregas noturnas para varejo (reabastecimento antes da abertura). Reduz custo logístico e libera fluxo diurno.</p></div>
+            <div className="card reveal" style={{ textAlign: 'left' }}>
+              <div className="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="10" /><path d="M12 2v20M2 12h20" /></svg></div>
+              <h3>Longa distância & cross-docking</h3>
+              <ul className="card-bullets">
+                <li>Cavalos mecânicos Scania R450 e Volvo FH em corredores nacionais</li>
+                <li>Comboios noturnos entre hubs para reduzir lead time</li>
+                <li>Cross-docking: carga entra e sai no mesmo hub em até 6h</li>
+              </ul>
+            </div>
+            <div className="card reveal" style={{ textAlign: 'left' }}>
+              <div className="card-icon cyan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="6" cy="18" r="2" /><circle cx="18" cy="18" r="2" /><path d="M2 18V8a1 1 0 0 1 1-1h11v11M14 9h4l4 4v5h-2" /></svg></div>
+              <h3>Distribuição regional & B2B</h3>
+              <ul className="card-bullets">
+                <li>Trucks 8t e 14t para capilaridade dentro de cada região</li>
+                <li>Janelas de entrega B2B respeitadas com SLA contratual</li>
+                <li>Madrugada B2B: reabastecimento de varejo antes da abertura</li>
+              </ul>
+            </div>
+            <div className="card reveal" style={{ textAlign: 'left' }}>
+              <div className="card-icon" style={{ background: 'rgba(255,107,26,.1)', color: 'var(--laranja)' }}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="3" y="3" width="18" height="18" rx="2" /><circle cx="12" cy="13" r="4" /></svg></div>
+              <h3>Last mile urbano & same-day</h3>
+              <ul className="card-bullets">
+                <li>VUC 3t e vans elétricas em grandes centros, janelas de 2h</li>
+                <li>Same-day SP/RJ/BH com cut-off 11h para D2C premium</li>
+                <li>Entrega escolhida pelo destinatário, foto de comprovação</li>
+              </ul>
+            </div>
           </div>
         </div>
       </section>
@@ -81,13 +107,13 @@ export default function Page() {
             </div>
 
             <div className="reveal">
-              <div className="grid-2" style={{ gap: 14 }}>
-                <div className="card" style={{ padding: 20 }}><div style={{ fontFamily: 'Sora,sans-serif', fontSize: 13, color: 'var(--laranja)', fontWeight: 700, letterSpacing: '.08em', marginBottom: 8 }}>CAVALOS MECÂNICOS</div><div className="stat-num" style={{ fontSize: 32 }}>142</div><div className="stat-label">Scania R450, Volvo FH</div></div>
-                <div className="card" style={{ padding: 20 }}><div style={{ fontFamily: 'Sora,sans-serif', fontSize: 13, color: 'var(--laranja)', fontWeight: 700, letterSpacing: '.08em', marginBottom: 8 }}>TRUCKS 8-14T</div><div className="stat-num" style={{ fontSize: 32 }}>238</div><div className="stat-label">VW Constellation, Atego</div></div>
-                <div className="card" style={{ padding: 20 }}><div style={{ fontFamily: 'Sora,sans-serif', fontSize: 13, color: 'var(--laranja)', fontWeight: 700, letterSpacing: '.08em', marginBottom: 8 }}>VUC 3T</div><div className="stat-num" style={{ fontSize: 32 }}>312</div><div className="stat-label">Iveco Daily, Sprinter</div></div>
-                <div className="card" style={{ padding: 20 }}><div style={{ fontFamily: 'Sora,sans-serif', fontSize: 13, color: 'var(--verde)', fontWeight: 700, letterSpacing: '.08em', marginBottom: 8 }}>VANS ELÉTRICAS</div><div className="stat-num" style={{ fontSize: 32 }}>68</div><div className="stat-label">JAC e-JS1, Renault Z.E.</div></div>
-                <div className="card" style={{ padding: 20 }}><div style={{ fontFamily: 'Sora,sans-serif', fontSize: 13, color: 'var(--laranja)', fontWeight: 700, letterSpacing: '.08em', marginBottom: 8 }}>REFRIGERADOS</div><div className="stat-num" style={{ fontSize: 32 }}>52</div><div className="stat-label">Câmara fria 2-8°C</div></div>
-                <div className="card" style={{ padding: 20 }}><div style={{ fontFamily: 'Sora,sans-serif', fontSize: 13, color: 'var(--ciano)', fontWeight: 700, letterSpacing: '.08em', marginBottom: 8 }}>MOTOS LAST MILE</div><div className="stat-num" style={{ fontSize: 32 }}>12</div><div className="stat-label">Pilot em SP capital</div></div>
+              <div className="stat-strip" style={{ gridTemplateColumns: 'repeat(2, 1fr)' }}>
+                <div><div className="stat-strip-num">142</div><div className="stat-strip-label">Cavalos mecânicos · Scania R450, Volvo FH</div></div>
+                <div><div className="stat-strip-num">238</div><div className="stat-strip-label">Trucks 8-14t · VW Constellation, Atego</div></div>
+                <div><div className="stat-strip-num">312</div><div className="stat-strip-label">VUC 3t · Iveco Daily, Sprinter</div></div>
+                <div><div className="stat-strip-num">68</div><div className="stat-strip-label">Vans elétricas · JAC e-JS1, Renault Z.E.</div></div>
+                <div><div className="stat-strip-num">52</div><div className="stat-strip-label">Refrigerados · câmara fria 2-8°C</div></div>
+                <div><div className="stat-strip-num">12</div><div className="stat-strip-label">Motos last mile · pilot em SP capital</div></div>
               </div>
             </div>
           </div>

@@ -71,6 +71,17 @@ export default function Footer() {
             </ul>
           </div>
         </div>
+        <nav className="footer-legal" aria-label="Links institucionais">
+          <Link href="/sobre-nos">Sobre Nós</Link>
+          <span aria-hidden="true">·</span>
+          <Link href="/politica-de-privacidade">Política de Privacidade</Link>
+          <span aria-hidden="true">·</span>
+          <Link href="/politica-de-cookies">Política de Cookies</Link>
+          <span aria-hidden="true">·</span>
+          <Link href="/termos-de-uso">Termos de Uso</Link>
+          <span aria-hidden="true">·</span>
+          <Link href="/termos-de-servico">Termos de Serviço</Link>
+        </nav>
         <div className="footer-bottom">
           <div>© 2026 Navor Logística Inteligente · CNPJ 00.000.000/0001-00</div>
           <div className="footer-cert">

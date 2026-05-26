@@ -2,10 +2,13 @@ import Link from 'next/link';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 
-export const metadata = {
-  title: 'Tecnologia · Navor OS Navor',
+import { buildPageMetadata } from '@/shared/seo/metadata';
+
+export const metadata = buildPageMetadata({
+  title: 'Tecnologia · Navor OS',
   description: 'Navor OS: plataforma proprietária que unifica WMS, TMS, OMS e BI. APIs RESTful, SDKs Node.js e Python, webhooks idempotentes.',
-};
+  path: '/tecnologia',
+});
 
 export default function Page() {
   return (
@@ -34,11 +37,13 @@ export default function Page() {
 
       <section>
         <div className="container">
-          <div className="grid-4">
-            <div className="stat-box reveal"><div className="stat-num">99,95<span className="unit">%</span></div><div className="stat-label">Uptime contratual</div></div>
-            <div className="stat-box reveal"><div className="stat-num">15<span className="unit">s</span></div><div className="stat-label">Atualização de eventos</div></div>
-            <div className="stat-box reveal"><div className="stat-num">28</div><div className="stat-label">Integrações nativas</div></div>
-            <div className="stat-box reveal"><div className="stat-num">120<span className="unit">ms</span></div><div className="stat-label">Latência média de API</div></div>
+          <div className="reveal" style={{ maxWidth: 920, margin: '0 auto' }}>
+            <div className="stat-strip" style={{ gridTemplateColumns: 'repeat(4, 1fr)' }}>
+              <div><div className="stat-strip-num">99,95<span className="unit">%</span></div><div className="stat-strip-label">Uptime contratual</div></div>
+              <div><div className="stat-strip-num">15<span className="unit">s</span></div><div className="stat-strip-label">Atualização de eventos</div></div>
+              <div><div className="stat-strip-num">28</div><div className="stat-strip-label">Integrações nativas</div></div>
+              <div><div className="stat-strip-num">120<span className="unit">ms</span></div><div className="stat-strip-label">Latência média de API</div></div>
+            </div>
           </div>
         </div>
       </section>
@@ -50,12 +55,36 @@ export default function Page() {
             <h2>4 módulos, 1 plataforma, 0 emendas.</h2>
             <p>Não é um WMS conversando com um TMS conversando com um BI por arquivo CSV. É um sistema único, com eventos compartilhados em tempo real.</p>
           </div>
-          <div className="grid-4">
-            <div className="card reveal" style={{ padding: 28 }}><div className="card-icon" style={{ background: 'rgba(255,107,26,.1)', color: 'var(--laranja)' }}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="3" y="3" width="7" height="7" /><rect x="14" y="3" width="7" height="7" /><rect x="3" y="14" width="7" height="7" /><rect x="14" y="14" width="7" height="7" /></svg></div><h3>WMS</h3><p>Warehouse Management. Estoque, endereçamento, picking, packing, inventário cíclico.</p></div>
-            <div className="card reveal" style={{ padding: 28 }}><div className="card-icon cyan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="6" cy="18" r="2" /><circle cx="18" cy="18" r="2" /><path d="M2 18V8a1 1 0 0 1 1-1h11v11M14 9h4l4 4v5h-2" /></svg></div><h3>TMS</h3><p>Transportation Management. Roteirização, frota, motoristas, telemetria, tracking.</p></div>
-            <div className="card reveal" style={{ padding: 28 }}><div className="card-icon green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" /></svg></div><h3>OMS</h3><p>Order Management. Pedidos, alocação multi-CD, antifraude, ciclo de vida do pedido.</p></div>
-            <div className="card reveal" style={{ padding: 28 }}><div className="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><line x1="18" y1="20" x2="18" y2="10" /><line x1="12" y1="20" x2="12" y2="4" /><line x1="6" y1="20" x2="6" y2="14" /></svg></div><h3>BI</h3><p>Business Intelligence. Dashboards executivos, exports, conector Looker/Power BI/Tableau.</p></div>
-          </div>
+          <ol className="principles reveal" style={{ gridTemplateColumns: 'repeat(4, 1fr)' }}>
+            <li>
+              <div className="principle-num">01</div>
+              <div className="principle-body">
+                <h4>WMS</h4>
+                <p>Warehouse Management. Estoque, endereçamento, picking, packing, inventário cíclico.</p>
+              </div>
+            </li>
+            <li>
+              <div className="principle-num">02</div>
+              <div className="principle-body">
+                <h4>TMS</h4>
+                <p>Transportation Management. Roteirização, frota, motoristas, telemetria, tracking.</p>
+              </div>
+            </li>
+            <li>
+              <div className="principle-num">03</div>
+              <div className="principle-body">
+                <h4>OMS</h4>
+                <p>Order Management. Pedidos, alocação multi-CD, antifraude, ciclo de vida do pedido.</p>
+              </div>
+            </li>
+            <li>
+              <div className="principle-num">04</div>
+              <div className="principle-body">
+                <h4>BI</h4>
+                <p>Business Intelligence. Dashboards executivos, exports, conector Looker/Power BI/Tableau.</p>
+              </div>
+            </li>
+          </ol>
         </div>
       </section>
 
@@ -120,14 +149,46 @@ export default function Page() {
           <div className="section-head reveal">
             <div className="eyebrow">Eventos via Webhook</div>
             <h2>Você sabe o que está acontecendo antes do seu cliente perguntar.</h2>
+            <p>Seis famílias de eventos cobrem todo o ciclo operacional, do pedido criado à exceção em rota — entregues com retry exponencial e idempotência garantida.</p>
           </div>
-          <div className="grid-3">
-            <div className="card reveal"><span className="pill orange">order.*</span><h3 style={{ marginTop: 16 }}>Eventos de pedido</h3><p>created, validated, picking, packed, shipped, delivered, returned, failed.</p></div>
-            <div className="card reveal"><span className="pill">shipment.*</span><h3 style={{ marginTop: 16 }}>Eventos de transporte</h3><p>dispatched, in_transit, out_for_delivery, attempted, exception, delivered.</p></div>
-            <div className="card reveal"><span className="pill">inventory.*</span><h3 style={{ marginTop: 16 }}>Eventos de estoque</h3><p>received, allocated, reserved, picked, returned, adjusted, low_stock_alert.</p></div>
-            <div className="card reveal"><span className="pill green">tracking.*</span><h3 style={{ marginTop: 16 }}>Eventos de rastreamento</h3><p>position_update (15s), eta_changed, geofence_enter, geofence_exit.</p></div>
-            <div className="card reveal"><span className="pill orange">invoice.*</span><h3 style={{ marginTop: 16 }}>Eventos fiscais</h3><p>nfe_emitted, nfe_canceled, cte_emitted, mdfe_authorized.</p></div>
-            <div className="card reveal"><span className="pill">incident.*</span><h3 style={{ marginTop: 16 }}>Eventos de exceção</h3><p>delivery_failed, customer_not_found, damaged_package, robbery, route_deviation.</p></div>
+
+          <div className="integration-panel reveal">
+            <div className="integration-group">
+              <div className="integration-tier"><span className="pill orange">order.*</span> Eventos de pedido</div>
+              <div className="integration-tags">
+                <span>created</span><span>validated</span><span>picking</span><span>packed</span><span>shipped</span><span>delivered</span><span>returned</span><span>failed</span>
+              </div>
+            </div>
+            <div className="integration-group">
+              <div className="integration-tier"><span className="pill">shipment.*</span> Eventos de transporte</div>
+              <div className="integration-tags">
+                <span>dispatched</span><span>in_transit</span><span>out_for_delivery</span><span>attempted</span><span>exception</span><span>delivered</span>
+              </div>
+            </div>
+            <div className="integration-group">
+              <div className="integration-tier"><span className="pill">inventory.*</span> Eventos de estoque</div>
+              <div className="integration-tags">
+                <span>received</span><span>allocated</span><span>reserved</span><span>picked</span><span>returned</span><span>adjusted</span><span>low_stock_alert</span>
+              </div>
+            </div>
+            <div className="integration-group">
+              <div className="integration-tier"><span className="pill green">tracking.*</span> Eventos de rastreamento</div>
+              <div className="integration-tags">
+                <span>position_update (15s)</span><span>eta_changed</span><span>geofence_enter</span><span>geofence_exit</span>
+              </div>
+            </div>
+            <div className="integration-group">
+              <div className="integration-tier"><span className="pill orange">invoice.*</span> Eventos fiscais</div>
+              <div className="integration-tags">
+                <span>nfe_emitted</span><span>nfe_canceled</span><span>cte_emitted</span><span>mdfe_authorized</span>
+              </div>
+            </div>
+            <div className="integration-group">
+              <div className="integration-tier"><span className="pill">incident.*</span> Eventos de exceção</div>
+              <div className="integration-tags">
+                <span>delivery_failed</span><span>customer_not_found</span><span>damaged_package</span><span>robbery</span><span>route_deviation</span>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -140,12 +201,36 @@ export default function Page() {
             <p>Investimos em segurança como se fôssemos um banco porque a operação dos nossos clientes não pode parar.</p>
           </div>
           <div className="grid-3">
-            <div className="card reveal"><div className="card-icon green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M12 2L4 7v6c0 5 3.5 9 8 11 4.5-2 8-6 8-11V7l-8-5z" /></svg></div><h3>ISO 27001</h3><p>Sistema de gestão de segurança da informação certificado. Auditoria externa anual.</p></div>
-            <div className="card reveal"><div className="card-icon green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="3" y="11" width="18" height="11" rx="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg></div><h3>Criptografia E2E</h3><p>TLS 1.3 em trânsito, AES-256 em repouso. Dados sensíveis tokenizados.</p></div>
-            <div className="card reveal"><div className="card-icon green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" /></svg></div><h3>SLA de plataforma</h3><p>99,95% uptime contratual. Crédito automático em caso de descumprimento.</p></div>
-            <div className="card reveal"><div className="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" /></svg></div><h3>Backups geo-redundantes</h3><p>Backups multi-região AWS, RTO 4h, RPO 15min. Teste de DR trimestral.</p></div>
-            <div className="card reveal"><div className="card-icon cyan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="3" /><path d="M12 1v6m0 10v6M4.22 4.22l4.24 4.24m7.07 7.07l4.24 4.24M1 12h6m10 0h6M4.22 19.78l4.24-4.24m7.07-7.07l4.24-4.24" /></svg></div><h3>SSO & MFA</h3><p>SAML 2.0, SCIM provisioning, MFA obrigatório para acesso administrativo.</p></div>
-            <div className="card reveal"><div className="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="20 6 9 17 4 12" /></svg></div><h3>LGPD compliant</h3><p>DPO designado, ROPA documentado, direitos do titular automatizados via API.</p></div>
+            <div className="card reveal" style={{ textAlign: 'left' }}>
+              <div className="card-icon green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M12 2L4 7v6c0 5 3.5 9 8 11 4.5-2 8-6 8-11V7l-8-5z" /></svg></div>
+              <h3>Certificações & SLA</h3>
+              <ul className="card-bullets">
+                <li>ISO 27001 com auditoria externa anual</li>
+                <li>SLA contratual de 99,95% uptime</li>
+                <li>Crédito automático em caso de descumprimento</li>
+                <li>LGPD compliant: DPO designado e ROPA documentado</li>
+              </ul>
+            </div>
+            <div className="card reveal" style={{ textAlign: 'left' }}>
+              <div className="card-icon cyan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="3" y="11" width="18" height="11" rx="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg></div>
+              <h3>Criptografia & acesso</h3>
+              <ul className="card-bullets">
+                <li>TLS 1.3 em trânsito, AES-256 em repouso</li>
+                <li>Dados sensíveis tokenizados</li>
+                <li>SSO via SAML 2.0 com SCIM provisioning</li>
+                <li>MFA obrigatório para acesso administrativo</li>
+              </ul>
+            </div>
+            <div className="card reveal" style={{ textAlign: 'left' }}>
+              <div className="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" /></svg></div>
+              <h3>Continuidade & DR</h3>
+              <ul className="card-bullets">
+                <li>Backups multi-região AWS geo-redundantes</li>
+                <li>RTO 4h · RPO 15min contratuais</li>
+                <li>Teste de Disaster Recovery trimestral</li>
+                <li>Direitos do titular automatizados via API</li>
+              </ul>
+            </div>
           </div>
         </div>
       </section>

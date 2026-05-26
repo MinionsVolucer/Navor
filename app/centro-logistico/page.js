@@ -2,10 +2,28 @@ import Link from 'next/link';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 
-export const metadata = {
-  title: 'Centro logístico Navor',
+import { buildPageMetadata } from '@/shared/seo/metadata';
+
+export const metadata = buildPageMetadata({
+  title: 'Centro logístico',
   description: '12 hubs logísticos Navor com automação WMS, mezaninos, sorters e zonas térmicas. 340.000 m² de armazenagem operacional.',
-};
+  path: '/centro-logistico',
+});
+
+const HUBS = [
+  { uf: 'SP', name: 'Cajamar · Hub Flagship', meta: '68.000 m² · 32 docas · automatizado', status: 'FLAGSHIP', flagship: true },
+  { uf: 'SP', name: 'Embu das Artes', meta: '28.000 m² · 18 docas', status: 'ATIVO' },
+  { uf: 'RJ', name: 'Duque de Caxias', meta: '32.000 m² · 22 docas', status: 'ATIVO' },
+  { uf: 'MG', name: 'Contagem', meta: '25.000 m² · 16 docas', status: 'ATIVO' },
+  { uf: 'PR', name: 'Curitiba', meta: '22.000 m² · 14 docas', status: 'ATIVO' },
+  { uf: 'RS', name: 'Canoas', meta: '24.000 m² · 14 docas', status: 'ATIVO' },
+  { uf: 'SC', name: 'Itajaí · Alfandegado', meta: '18.000 m² · 12 docas', status: 'ATIVO' },
+  { uf: 'BA', name: 'Simões Filho', meta: '26.000 m² · 16 docas', status: 'ATIVO' },
+  { uf: 'PE', name: 'Jaboatão dos Guararapes', meta: '20.000 m² · 12 docas', status: 'ATIVO' },
+  { uf: 'CE', name: 'Maracanaú', meta: '18.000 m² · 12 docas', status: 'ATIVO' },
+  { uf: 'DF', name: 'Brasília · Ceilândia', meta: '16.000 m² · 10 docas', status: 'ATIVO' },
+  { uf: 'AM', name: 'Manaus · ZFM', meta: '22.000 m² · 12 docas', status: 'ATIVO' },
+];
 
 export default function Page() {
   return (
@@ -24,7 +42,7 @@ export default function Page() {
               <span>centro logístico</span>
             </div>
             <div className="eyebrow">Centro logístico</div>
-            <h1>Hubs projetados como <span className="text-grad">data centers</span> só que para carga física.</h1>
+            <h1>Hubs projetados como <span className="text-grad">data centers</span> — só que para carga física.</h1>
             <p className="lead">12 centros estratégicos posicionados nos principais corredores logísticos do Brasil. Cada hub combina arquitetura industrial moderna, automação WMS e governança operacional 24/7.</p>
             <div className="page-hero-ctas">
               <Link href="/contato" className="btn btn-primary">Solicitar visita técnica <span className="btn-arrow">→</span></Link>
@@ -36,11 +54,13 @@ export default function Page() {
 
       <section>
         <div className="container">
-          <div className="grid-4">
-            <div className="stat-box reveal"><div className="stat-num">12</div><div className="stat-label">Hubs operacionais</div></div>
-            <div className="stat-box reveal"><div className="stat-num">340<span className="unit">k</span></div><div className="stat-label">m² totais</div></div>
-            <div className="stat-box reveal"><div className="stat-num">186</div><div className="stat-label">Docas operacionais</div></div>
-            <div className="stat-box reveal"><div className="stat-num">4</div><div className="stat-label">Centros automatizados</div></div>
+          <div className="reveal" style={{ maxWidth: 920, margin: '0 auto' }}>
+            <div className="stat-strip" style={{ gridTemplateColumns: 'repeat(4, 1fr)' }}>
+              <div><div className="stat-strip-num">12</div><div className="stat-strip-label">Hubs operacionais</div></div>
+              <div><div className="stat-strip-num">340<span className="unit">k</span></div><div className="stat-strip-label">m² totais</div></div>
+              <div><div className="stat-strip-num">186</div><div className="stat-strip-label">Docas operacionais</div></div>
+              <div><div className="stat-strip-num">4</div><div className="stat-strip-label">Centros automatizados</div></div>
+            </div>
           </div>
         </div>
       </section>
@@ -60,15 +80,11 @@ export default function Page() {
                 </div>
                 <div className="feature-row">
                   <div className="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="20 6 9 17 4 12" /></svg></div>
-                  <div><h4>Pé direito 12-14m</h4><p>Capacidade de verticalização com porta-paletes drive-in, drive-through e push-back.</p></div>
+                  <div><h4>Pé direito 12-14m</h4><p>Verticalização com porta-paletes drive-in, drive-through e push-back.</p></div>
                 </div>
                 <div className="feature-row">
                   <div className="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="20 6 9 17 4 12" /></svg></div>
-                  <div><h4>Docas niveladoras</h4><p>Cross-docking direto, segregação de inbound e outbound, abrigos de carga.</p></div>
-                </div>
-                <div className="feature-row">
-                  <div className="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="20 6 9 17 4 12" /></svg></div>
-                  <div><h4>Pisos PISO B com chapisco</h4><p>Aderência para AGVs e empilhadeiras elétricas, planicidade controlada por laser.</p></div>
+                  <div><h4>Docas niveladoras + pisos PISO B</h4><p>Cross-docking direto, aderência para AGVs e empilhadeiras elétricas, planicidade laser.</p></div>
                 </div>
                 <div className="feature-row">
                   <div className="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="20 6 9 17 4 12" /></svg></div>
@@ -109,16 +125,46 @@ export default function Page() {
         <div className="container">
           <div className="section-head reveal">
             <div className="eyebrow">Capacidades por tipo de operação</div>
-            <h2>Cada hub é configurado para o cliente não o contrário.</h2>
+            <h2>Cada hub é configurado para o cliente — não o contrário.</h2>
           </div>
 
-          <div className="grid-3">
-            <div className="card reveal"><div className="card-icon cyan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" /></svg></div><h3>Carga seca</h3><p>SKUs gerais, eletrônicos, têxteis, brinquedos, livros. Picking unitário e por caixa, com inventário cíclico contínuo.</p></div>
-            <div className="card reveal"><div className="card-icon" style={{ background: 'rgba(0,194,255,.1)', color: 'var(--ciano)' }}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M12 2L4 7v6c0 5 3.5 9 8 11 4.5-2 8-6 8-11V7l-8-5z" /></svg></div><h3>Cadeia fria 2–8°C</h3><p>Câmaras frias certificadas GDP. Monitoramento contínuo por sensores IoT, alarme em desvio {'>'} 0,3°C.</p></div>
-            <div className="card reveal"><div className="card-icon green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="10" /><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" /></svg></div><h3>Carga alfandegada</h3><p>Hubs em Itajaí/SC e Cajamar/SP operam como recintos especiais. Desembaraço e DUE eletrônico integrados.</p></div>
-            <div className="card reveal"><div className="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" /><line x1="12" y1="9" x2="12" y2="13" /><line x1="12" y1="17" x2="12.01" y2="17" /></svg></div><h3>Carga controlada</h3><p>Defensivos, químicos classe ADR. Cells dedicadas com ventilação, contenção e treinamento NR-20.</p></div>
-            <div className="card reveal"><div className="card-icon" style={{ background: 'rgba(255,107,26,.1)', color: 'var(--laranja)' }}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3" /></svg></div><h3>Carga premium / valor alto</h3><p>Sala-cofre com biometria, câmeras 4K com IA, lacre serializado. Apólice contratada para joalherias e eletrônicos high-end.</p></div>
-            <div className="card reveal"><div className="card-icon green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="2" y="3" width="20" height="14" rx="2" /><line x1="8" y1="21" x2="16" y2="21" /><line x1="12" y1="17" x2="12" y2="21" /></svg></div><h3>Operação white-label</h3><p>Embalagem, etiqueta e brindes com identidade do cliente. Para D2C premium e marcas que cuidam da unboxing experience.</p></div>
+          <div className="grid-2">
+            <div className="card reveal" style={{ textAlign: 'left' }}>
+              <div className="card-icon cyan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" /></svg></div>
+              <h3>Carga seca + química/ADR</h3>
+              <ul className="card-bullets">
+                <li>SKUs gerais, eletrônicos, têxteis, brinquedos, livros</li>
+                <li>Picking unitário e por caixa com inventário cíclico contínuo</li>
+                <li>Defensivos e químicos classe ADR em cells dedicadas (NR-20)</li>
+              </ul>
+            </div>
+            <div className="card reveal" style={{ textAlign: 'left' }}>
+              <div className="card-icon" style={{ background: 'rgba(0,194,255,.1)', color: 'var(--ciano)' }}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M12 2L4 7v6c0 5 3.5 9 8 11 4.5-2 8-6 8-11V7l-8-5z" /></svg></div>
+              <h3>Cadeia fria 2–8°C</h3>
+              <ul className="card-bullets">
+                <li>Câmaras frias certificadas GDP</li>
+                <li>Monitoramento contínuo IoT, alarme em desvio &gt; 0,3°C</li>
+                <li>Antessala de transição e congelados -18°C disponíveis</li>
+              </ul>
+            </div>
+            <div className="card reveal" style={{ textAlign: 'left' }}>
+              <div className="card-icon green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="10" /><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" /></svg></div>
+              <h3>Carga alfandegada</h3>
+              <ul className="card-bullets">
+                <li>Hubs em Itajaí/SC e Cajamar/SP operam como recintos especiais</li>
+                <li>Desembaraço e DUE eletrônico integrados</li>
+                <li>Mercadoria importada com suspensão tributária</li>
+              </ul>
+            </div>
+            <div className="card reveal" style={{ textAlign: 'left' }}>
+              <div className="card-icon" style={{ background: 'rgba(255,107,26,.1)', color: 'var(--laranja)' }}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3" /></svg></div>
+              <h3>Premium + white-label</h3>
+              <ul className="card-bullets">
+                <li>Sala-cofre com biometria, câmeras 4K com IA, lacre serializado</li>
+                <li>Apólice para joalherias e eletrônicos high-end</li>
+                <li>Embalagem, etiqueta e brindes com identidade do cliente (D2C)</li>
+              </ul>
+            </div>
           </div>
         </div>
       </section>
@@ -127,23 +173,21 @@ export default function Page() {
         <div className="container">
           <div className="section-head reveal">
             <div className="eyebrow">Rede Navor</div>
-            <h2>12 hubs em operação cobertura nacional.</h2>
+            <h2>12 hubs em operação — cobertura nacional.</h2>
             <p>Operação direta nos 12 hubs próprios, mais cobertura em 27 UFs via parceiros Navor Ready.</p>
           </div>
 
-          <div className="hub-list">
-            <div className="hub-item flagship reveal"><div className="hub-pin">SP</div><div><div className="hub-name">Cajamar · HUB Flagship</div><div className="hub-meta">68.000 m² · 32 docas · automatizado</div></div><div className="hub-tag">FLAGSHIP</div></div>
-            <div className="hub-item reveal"><div className="hub-pin">SP</div><div><div className="hub-name">Embu das Artes</div><div className="hub-meta">28.000 m² · 18 docas</div></div><div className="hub-tag">ATIVO</div></div>
-            <div className="hub-item reveal"><div className="hub-pin">RJ</div><div><div className="hub-name">Duque de Caxias</div><div className="hub-meta">32.000 m² · 22 docas</div></div><div className="hub-tag">ATIVO</div></div>
-            <div className="hub-item reveal"><div className="hub-pin">MG</div><div><div className="hub-name">Contagem</div><div className="hub-meta">25.000 m² · 16 docas</div></div><div className="hub-tag">ATIVO</div></div>
-            <div className="hub-item reveal"><div className="hub-pin">PR</div><div><div className="hub-name">Curitiba</div><div className="hub-meta">22.000 m² · 14 docas</div></div><div className="hub-tag">ATIVO</div></div>
-            <div className="hub-item reveal"><div className="hub-pin">RS</div><div><div className="hub-name">Canoas</div><div className="hub-meta">24.000 m² · 14 docas</div></div><div className="hub-tag">ATIVO</div></div>
-            <div className="hub-item reveal"><div className="hub-pin">SC</div><div><div className="hub-name">Itajaí · Alfandegado</div><div className="hub-meta">18.000 m² · 12 docas</div></div><div className="hub-tag">ATIVO</div></div>
-            <div className="hub-item reveal"><div className="hub-pin">BA</div><div><div className="hub-name">Simões Filho</div><div className="hub-meta">26.000 m² · 16 docas</div></div><div className="hub-tag">ATIVO</div></div>
-            <div className="hub-item reveal"><div className="hub-pin">PE</div><div><div className="hub-name">Jaboatão dos Guararapes</div><div className="hub-meta">20.000 m² · 12 docas</div></div><div className="hub-tag">ATIVO</div></div>
-            <div className="hub-item reveal"><div className="hub-pin">CE</div><div><div className="hub-name">Maracanaú</div><div className="hub-meta">18.000 m² · 12 docas</div></div><div className="hub-tag">ATIVO</div></div>
-            <div className="hub-item reveal"><div className="hub-pin">DF</div><div><div className="hub-name">Brasília · Ceilândia</div><div className="hub-meta">16.000 m² · 10 docas</div></div><div className="hub-tag">ATIVO</div></div>
-            <div className="hub-item reveal"><div className="hub-pin">AM</div><div><div className="hub-name">Manaus · ZFM</div><div className="hub-meta">22.000 m² · 12 docas</div></div><div className="hub-tag">ATIVO</div></div>
+          <div className="hub-table reveal">
+            {HUBS.map((h, i) => (
+              <div key={i} className={`hub-row${h.flagship ? ' flagship' : ''}`}>
+                <div className="hub-uf">{h.uf}</div>
+                <div className="hub-info">
+                  <div className="hub-info-name">{h.name}</div>
+                  <div className="hub-info-meta">{h.meta}</div>
+                </div>
+                <div className="hub-status">{h.status}</div>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -155,12 +199,36 @@ export default function Page() {
             <h2>Não vendemos m². Vendemos malha.</h2>
           </div>
 
-          <div className="process-steps">
-            <div className="process-step reveal"><h4>Mapa de origens/destinos</h4><p>Analisamos seu fluxo histórico de pedidos por região, picos sazonais e janelas de entrega exigidas.</p></div>
-            <div className="process-step reveal"><h4>Simulação de cenários</h4><p>Comparamos 3-5 configurações de malha (hub central, hub-spoke, multi-CD regional) com OTIF e custo simulados.</p></div>
-            <div className="process-step reveal"><h4>Recomendação</h4><p>Apresentamos a malha ideal, com hub primário e secundários, estimativa de lead time por CEP e SLA contratual.</p></div>
-            <div className="process-step reveal"><h4>Implementação</h4><p>Alocação de espaço dedicado, ramp-up de 30 dias com hyper-care, contrato em vigor.</p></div>
-          </div>
+          <ol className="milestones reveal" style={{ gridTemplateColumns: 'repeat(4, 1fr)' }}>
+            <li>
+              <div className="milestone-year">01</div>
+              <div className="milestone-content">
+                <div className="milestone-title">Mapa de origens/destinos</div>
+                <div className="milestone-text">Analisamos seu fluxo histórico de pedidos, picos sazonais e janelas exigidas.</div>
+              </div>
+            </li>
+            <li>
+              <div className="milestone-year">02</div>
+              <div className="milestone-content">
+                <div className="milestone-title">Simulação de cenários</div>
+                <div className="milestone-text">3-5 configurações de malha (hub central, hub-spoke, multi-CD) com OTIF e custo.</div>
+              </div>
+            </li>
+            <li>
+              <div className="milestone-year">03</div>
+              <div className="milestone-content">
+                <div className="milestone-title">Recomendação</div>
+                <div className="milestone-text">Malha ideal, hub primário e secundários, lead time por CEP e SLA contratual.</div>
+              </div>
+            </li>
+            <li>
+              <div className="milestone-year">04</div>
+              <div className="milestone-content">
+                <div className="milestone-title">Implementação</div>
+                <div className="milestone-text">Alocação dedicada, ramp-up de 30 dias com hyper-care, contrato em vigor.</div>
+              </div>
+            </li>
+          </ol>
         </div>
       </section>
 

@@ -3,10 +3,13 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import RastreamentoForm from '@/components/RastreamentoForm';
 
-export const metadata = {
-  title: 'Rastreamento Navor',
+import { buildPageMetadata } from '@/shared/seo/metadata';
+
+export const metadata = buildPageMetadata({
+  title: 'Rastreamento',
   description: 'Rastreie seu pedido Navor em tempo real. Atualização a cada 15 segundos, ETA dinâmico e notificações automáticas.',
-};
+  path: '/rastreamento',
+});
 
 export default function Page() {
   return (
@@ -34,50 +37,99 @@ export default function Page() {
       <section>
         <div className="container">
           <div className="section-head reveal">
-            <div className="eyebrow">Estados possíveis</div>
+            <div className="eyebrow">Ciclo de vida do pedido</div>
             <h2>O que cada status significa.</h2>
             <p>Transparência radical é nosso princípio. Cada estado tem definição clara e SLA associado.</p>
           </div>
-          <div className="grid-2">
-            <div className="card reveal" style={{ padding: 24 }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 8 }}><span className="pill orange">CRIADO</span></div>
-              <h3>Pedido recebido</h3>
-              <p>O pedido entrou na Navor OS e está em validação. Tipicamente passa para o próximo estado em {'<'} 5 minutos.</p>
+
+          <ol className="milestones reveal" style={{ gridTemplateColumns: 'repeat(4, 1fr)' }}>
+            <li>
+              <div className="milestone-year">01</div>
+              <div className="milestone-content">
+                <div className="milestone-title">Criado</div>
+                <div className="milestone-text">Pedido entrou na Navor OS e está em validação. Avança em &lt; 5 min.</div>
+              </div>
+            </li>
+            <li>
+              <div className="milestone-year">02</div>
+              <div className="milestone-content">
+                <div className="milestone-title">Em separação</div>
+                <div className="milestone-text">Operador ou AGV coleta os SKUs nas estantes. Média de 12s por item.</div>
+              </div>
+            </li>
+            <li>
+              <div className="milestone-year">03</div>
+              <div className="milestone-content">
+                <div className="milestone-title">Embalado</div>
+                <div className="milestone-text">Conferência por scanner concluída. Etiqueta de transporte gerada.</div>
+              </div>
+            </li>
+            <li>
+              <div className="milestone-year">04</div>
+              <div className="milestone-content">
+                <div className="milestone-title">Expedido</div>
+                <div className="milestone-text">Carga lacrada com o motorista. Telemetria de bordo ativa.</div>
+              </div>
+            </li>
+            <li>
+              <div className="milestone-year">05</div>
+              <div className="milestone-content">
+                <div className="milestone-title">Em trânsito</div>
+                <div className="milestone-text">Posição atualizada a cada 15s. ETA dinâmico por trânsito e clima.</div>
+              </div>
+            </li>
+            <li>
+              <div className="milestone-year">06</div>
+              <div className="milestone-content">
+                <div className="milestone-title">Saiu para entrega</div>
+                <div className="milestone-text">Last mile ativo. Destinatário recebe SMS/email com janela de 2h.</div>
+              </div>
+            </li>
+            <li>
+              <div className="milestone-year">07</div>
+              <div className="milestone-content">
+                <div className="milestone-title">Entregue</div>
+                <div className="milestone-text">Foto e assinatura digital arquivadas. NPS automático em 24h.</div>
+              </div>
+            </li>
+            <li>
+              <div className="milestone-year">08</div>
+              <div className="milestone-content">
+                <div className="milestone-title">Exceção</div>
+                <div className="milestone-text">Anomalia detectada (atraso, endereço, desvio). Suporte acionado.</div>
+              </div>
+            </li>
+          </ol>
+
+          <div className="grid-3" style={{ marginTop: 48 }}>
+            <div className="card reveal" style={{ textAlign: 'left' }}>
+              <span className="pill green">EM ANDAMENTO</span>
+              <h3 style={{ marginTop: 18 }}>Estados saudáveis</h3>
+              <ul className="card-bullets">
+                <li>Criado, em separação, embalado, expedido — fluxo padrão dentro de SLA</li>
+                <li>Em trânsito com ETA recalculado a cada atualização de telemetria</li>
+                <li>Saiu para entrega aciona janela de 2h ao destinatário final</li>
+              </ul>
             </div>
-            <div className="card reveal" style={{ padding: 24 }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 8 }}><span className="pill">EM SEPARAÇÃO</span></div>
-              <h3>Picking em andamento</h3>
-              <p>Operador (ou AGV) está coletando os SKUs nas estantes. Tempo médio: 12 segundos por item.</p>
+
+            <div className="card reveal" style={{ textAlign: 'left' }}>
+              <span className="pill orange">SUCESSO</span>
+              <h3 style={{ marginTop: 18 }}>Entrega concluída</h3>
+              <ul className="card-bullets">
+                <li>Foto, assinatura digital e geo-tag arquivados para auditoria</li>
+                <li>NPS automático ao destinatário em até 24h após a entrega</li>
+                <li>Comprovante disponível na área empresarial e via webhook</li>
+              </ul>
             </div>
-            <div className="card reveal" style={{ padding: 24 }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 8 }}><span className="pill">EMBALADO</span></div>
-              <h3>Conferido e embalado</h3>
-              <p>Volume foi conferido por scanner, embalado e está aguardando expedição. Etiqueta de transporte gerada.</p>
-            </div>
-            <div className="card reveal" style={{ padding: 24 }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 8 }}><span className="pill green">EXPEDIDO</span></div>
-              <h3>Saiu do hub</h3>
-              <p>Carga foi expedida, lacrada e está com o motorista. Telemetria de bordo ativa.</p>
-            </div>
-            <div className="card reveal" style={{ padding: 24 }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 8 }}><span className="pill" style={{ background: 'rgba(0,194,255,.1)', color: 'var(--ciano)' }}>EM TRÂNSITO</span></div>
-              <h3>Em movimento</h3>
-              <p>Posição atualizada a cada 15 segundos. ETA recalculado dinamicamente conforme trânsito e clima.</p>
-            </div>
-            <div className="card reveal" style={{ padding: 24 }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 8 }}><span className="pill" style={{ background: 'rgba(255,107,26,.1)', color: 'var(--laranja)' }}>SAIU PARA ENTREGA</span></div>
-              <h3>Last mile ativo</h3>
-              <p>Volume está na rota final de entrega. Destinatário recebe SMS/email com janela de 2h.</p>
-            </div>
-            <div className="card reveal" style={{ padding: 24 }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 8 }}><span className="pill green">ENTREGUE</span></div>
-              <h3>Sucesso</h3>
-              <p>Carga entregue ao destinatário. Foto e assinatura digital arquivadas. NPS automático em 24h.</p>
-            </div>
-            <div className="card reveal" style={{ padding: 24 }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 8 }}><span className="pill" style={{ background: 'rgba(230,57,70,.1)', color: 'var(--vermelho)' }}>EXCEÇÃO</span></div>
-              <h3>Anomalia detectada</h3>
-              <p>Atraso, tentativa frustrada, endereço incorreto ou desvio de rota. Suporte é acionado automaticamente.</p>
+
+            <div className="card reveal" style={{ textAlign: 'left' }}>
+              <span className="pill" style={{ background: 'rgba(230,57,70,.1)', color: 'var(--vermelho)' }}>EXCEÇÃO</span>
+              <h3 style={{ marginTop: 18 }}>Quando algo desvia</h3>
+              <ul className="card-bullets">
+                <li>Atraso, tentativa frustrada, endereço incorreto ou desvio de rota</li>
+                <li>Torre de controle aciona resposta automática em &lt; 5 min</li>
+                <li>Status muda apenas após plano de ação confirmado pelo time</li>
+              </ul>
             </div>
           </div>
         </div>

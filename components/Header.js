@@ -150,6 +150,96 @@ export default function Header({ active }) {
                 <span className="nav-mob-text">Contato</span>
               </Link>
             </li>
+            <li className="has-dropdown">
+              <Link
+                href="/sobre-nos"
+                className={`nav-institucional-trigger ${active === 'institucional' ? 'active' : ''}`}
+              >
+                <span className="nav-mob-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M4 4h12l4 4v12H4z" strokeLinejoin="round"/><path d="M16 4v4h4" strokeLinejoin="round"/><path d="M8 12h8M8 16h8M8 8h4" strokeLinecap="round"/></svg>
+                </span>
+                <span className="nav-mob-text">Institucional</span>
+                <span className="nav-mob-chev" aria-hidden="true">
+                  <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><polyline points="3 5, 6 8, 9 5"/></svg>
+                </span>
+              </Link>
+              <ul className="dropdown-menu">
+                <li>
+                  <Link href="/sobre-nos">
+                    <span className="dropdown-icon">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                        <circle cx="12" cy="8" r="4" />
+                        <path d="M4 21c0-4 4-6 8-6s8 2 8 6" />
+                      </svg>
+                    </span>
+                    <span className="dropdown-text">
+                      <span className="lbl">Sobre Nós</span>
+                      <span className="desc">Missão, história e contato</span>
+                    </span>
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/politica-de-privacidade">
+                    <span className="dropdown-icon">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                        <path d="M12 2l8 4v6c0 5-3.5 9.5-8 10-4.5-.5-8-5-8-10V6l8-4z" strokeLinejoin="round" />
+                        <path d="M9 12l2 2 4-4" strokeLinecap="round" strokeLinejoin="round" />
+                      </svg>
+                    </span>
+                    <span className="dropdown-text">
+                      <span className="lbl">Política de Privacidade</span>
+                      <span className="desc">LGPD · tratamento de dados</span>
+                    </span>
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/politica-de-cookies">
+                    <span className="dropdown-icon">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                        <path d="M12 2a10 10 0 1 0 10 10c-2 0-4-1-4-3 0-2-2-3-3-2-2 1-4-1-3-3 0-2-1-2-0-2z" strokeLinejoin="round" />
+                        <circle cx="9" cy="11" r=".8" fill="currentColor" />
+                        <circle cx="13" cy="15" r=".8" fill="currentColor" />
+                        <circle cx="15" cy="9" r=".8" fill="currentColor" />
+                      </svg>
+                    </span>
+                    <span className="dropdown-text">
+                      <span className="lbl">Política de Cookies</span>
+                      <span className="desc">Tipos, finalidade e gestão</span>
+                    </span>
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/termos-de-uso">
+                    <span className="dropdown-icon">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" strokeLinejoin="round" />
+                        <path d="M14 2v6h6" strokeLinejoin="round" />
+                        <path d="M8 13h8M8 17h8M8 9h2" strokeLinecap="round" />
+                      </svg>
+                    </span>
+                    <span className="dropdown-text">
+                      <span className="lbl">Termos de Uso</span>
+                      <span className="desc">Regras de navegação no site</span>
+                    </span>
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/termos-de-servico">
+                    <span className="dropdown-icon">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                        <path d="M3 7h18v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" strokeLinejoin="round" />
+                        <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" strokeLinejoin="round" />
+                        <path d="M3 12h18" strokeLinecap="round" />
+                      </svg>
+                    </span>
+                    <span className="dropdown-text">
+                      <span className="lbl">Termos de Serviço</span>
+                      <span className="desc">Condições da prestação logística</span>
+                    </span>
+                  </Link>
+                </li>
+              </ul>
+            </li>
             <li className="nav-mobile-footer" aria-hidden="false">
               <div className="nav-mobile-divider" aria-hidden="true"></div>
               <Link href="/contato" className="btn btn-primary nav-mobile-cta">

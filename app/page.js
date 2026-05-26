@@ -3,12 +3,15 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import TrackingSection from '@/components/TrackingSection';
 import CtaBanner from '@/components/CtaBanner';
+import { buildPageMetadata } from '@/shared/seo/metadata';
 
-export const metadata = {
-  title: 'Navor Inteligência logística em movimento',
+export const metadata = buildPageMetadata({
+  title: 'Navor — Inteligência logística em movimento',
   description:
     'Centros logísticos, fulfillment e distribuição operados por dados. Para empresas que tratam logística como vantagem competitiva.',
-};
+  path: '/',
+  titleAbsolute: true,
+});
 
 export default function HomePage() {
   return (
@@ -249,25 +252,77 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="diff-section">
+      <section>
         <div className="container">
-          <div className="diff-panel reveal">
-            <div className="diff-panel-head">
-              <div className="diff-panel-title">
-                <div className="eyebrow">Diferenciais Navor</div>
-                <h2>6 pilares que sustentam<br />uma operação premium.</h2>
-              </div>
-              <div className="diff-panel-intro">
-                <p>Tecnologia, visibilidade e automação para transformar sua logística em uma vantagem competitiva.</p>
+          <div className="diff-panel-head reveal">
+            <div className="diff-panel-title">
+              <div className="eyebrow">Diferenciais Navor</div>
+              <h2>6 pilares que sustentam uma<br />operação premium.</h2>
+            </div>
+            <div className="diff-panel-intro">
+              <p>Tecnologia, visibilidade e automação para transformar sua logística em uma vantagem competitiva.</p>
+            </div>
+          </div>
+          <div className="dv5-columns reveal">
+            <div className="dv5-col dv5-col-1" style={{ '--i': 0 }} tabIndex={0}>
+              <div className="dv5-col-inner">
+                <div className="dv5-col-num">01</div>
+                <div className="dv5-col-vertical">TECNOLOGIA</div>
+                <div className="dv5-col-body">
+                  <h4>Plataforma proprietária</h4>
+                  <p>WMS, TMS, OMS e BI unificados. APIs RESTful, webhooks e SDKs oficiais em Node.js e Python.</p>
+                </div>
               </div>
             </div>
-            <div className="diff-panel-list">
-              <div className="diff-row"><div className="diff-row-label">01 / TECNOLOGIA</div><div className="diff-row-text">Plataforma proprietária com WMS, TMS, OMS e BI unificados. APIs RESTful, webhooks e SDKs oficiais em Node.js e Python.</div></div>
-              <div className="diff-row"><div className="diff-row-label">02 / VISIBILIDADE</div><div className="diff-row-text">Rastreamento em 15s com telemetria contínua e ETA dinâmico recalculado por trânsito e clima, tracking white-label.</div></div>
-              <div className="diff-row"><div className="diff-row-label">03 / AUTOMAÇÃO</div><div className="diff-row-text">Armazém automatizado com picking por luz e voz, AGVs em hubs flagship, sorter automático e drones de inventário.</div></div>
-              <div className="diff-row"><div className="diff-row-label">04 / OPERAÇÃO 24/7</div><div className="diff-row-text">Torre de controle com equipe própria monitorando exceções, com SLA de resposta a anomalias em menos de 5 minutos.</div></div>
-              <div className="diff-row"><div className="diff-row-label">05 / EFICIÊNCIA</div><div className="diff-row-text">8 KPIs contratuais: OTIF, OCT, ODD, acurácia, custo por pedido, lead time, reverso e NPS reportados mensalmente.</div></div>
-              <div className="diff-row"><div className="diff-row-label">06 / CUSTOMIZAÇÃO</div><div className="diff-row-text">Squad por vertical com time dedicado para farma, alimentos, eletrônicos, fashion e D2C com onboarding em 60 dias.</div></div>
+            <div className="dv5-col dv5-col-2" style={{ '--i': 1 }} tabIndex={0}>
+              <div className="dv5-col-inner">
+                <div className="dv5-col-num">02</div>
+                <div className="dv5-col-vertical">VISIBILIDADE</div>
+                <div className="dv5-col-body">
+                  <h4>Rastreamento em 15s</h4>
+                  <p>Telemetria contínua e ETA dinâmico recalculado por trânsito e clima, com tracking white-label.</p>
+                </div>
+              </div>
+            </div>
+            <div className="dv5-col dv5-col-3" style={{ '--i': 2 }} tabIndex={0}>
+              <div className="dv5-col-inner">
+                <div className="dv5-col-num">03</div>
+                <div className="dv5-col-vertical">AUTOMAÇÃO</div>
+                <div className="dv5-col-body">
+                  <h4>Armazém automatizado</h4>
+                  <p>Picking por luz e voz, AGVs em hubs flagship, sorter automático e drones de inventário.</p>
+                </div>
+              </div>
+            </div>
+            <div className="dv5-col dv5-col-4" style={{ '--i': 3 }} tabIndex={0}>
+              <div className="dv5-col-inner">
+                <div className="dv5-col-num">04</div>
+                <div className="dv5-col-vertical">OPERAÇÃO 24/7</div>
+                <div className="dv5-col-body">
+                  <h4>Torre de controle</h4>
+                  <p>Equipe própria monitorando exceções, com SLA de resposta a anomalias em menos de 5 minutos.</p>
+                </div>
+              </div>
+            </div>
+            <div className="dv5-col dv5-col-5" style={{ '--i': 4 }} tabIndex={0}>
+              <div className="dv5-col-inner">
+                <div className="dv5-col-num">05</div>
+                <div className="dv5-col-vertical">EFICIÊNCIA</div>
+                <div className="dv5-col-body">
+                  <h4>8 KPIs contratuais</h4>
+                  <p>OTIF, OCT, ODD, acurácia, custo por pedido, lead time, reverso e NPS reportados mensalmente.</p>
+                </div>
+              </div>
+            </div>
+            <div className="dv5-col dv5-col-6" style={{ '--i': 5 }} tabIndex={0}>
+              <div className="dv5-col-inner">
+                <div className="dv5-col-num">06</div>
+                <div className="dv5-col-vertical">CUSTOMIZAÇÃO</div>
+                <div className="dv5-col-body">
+                  <h4>Squad por vertical</h4>
+                  <p>Time dedicado para farma, alimentos, eletrônicos, fashion e D2C com onboarding em 60 dias.</p>
+                </div>
+              </div>
             </div>
           </div>
         </div>

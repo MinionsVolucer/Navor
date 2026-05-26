@@ -2,10 +2,13 @@ import Link from 'next/link';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 
-export const metadata = {
-  title: 'Fulfillment B2B & D2C Navor',
+import { buildPageMetadata } from '@/shared/seo/metadata';
+
+export const metadata = buildPageMetadata({
+  title: 'Fulfillment B2B & D2C',
   description: 'Fulfillment Navor: operação white-label, embalagem com identidade do cliente, integração nativa com Shopify, VTEX e Magento.',
-};
+  path: '/fulfillment',
+});
 
 export default function Page() {
   return (
@@ -25,7 +28,7 @@ export default function Page() {
             </div>
             <div className="eyebrow">Fulfillment B2B & D2C</div>
             <h1>Seu <span className="text-grad">e-commerce</span> opera. Nós entregamos.</h1>
-            <p className="lead">Plug & play em 7 dias com Shopify, VTEX, Magento, Tray, Bling e Tiny. Sua marca é vista do checkout ao unboxing a Navor opera invisível, com SLA visível.</p>
+            <p className="lead">Plug & play em 7 dias com Shopify, VTEX, Magento, Tray, Bling e Tiny. Sua marca é vista do checkout ao unboxing — a Navor opera invisível, com SLA visível.</p>
             <div className="page-hero-ctas">
               <Link href="/contato" className="btn btn-primary">Conectar minha loja <span className="btn-arrow">→</span></Link>
               <a href="#integracoes" className="btn btn-ghost">Ver integrações</a>
@@ -36,11 +39,13 @@ export default function Page() {
 
       <section>
         <div className="container">
-          <div className="grid-4">
-            <div className="stat-box reveal"><div className="stat-num">7<span className="unit">d</span></div><div className="stat-label">Para go-live médio</div></div>
-            <div className="stat-box reveal"><div className="stat-num">28</div><div className="stat-label">Plataformas integradas</div></div>
-            <div className="stat-box reveal"><div className="stat-num">11<span className="unit">h</span></div><div className="stat-label">Cut-off same-day SP</div></div>
-            <div className="stat-box reveal"><div className="stat-num">0,8<span className="unit">%</span></div><div className="stat-label">Taxa de erro picking</div></div>
+          <div className="reveal" style={{ maxWidth: 920, margin: '0 auto' }}>
+            <div className="stat-strip" style={{ gridTemplateColumns: 'repeat(4, 1fr)' }}>
+              <div><div className="stat-strip-num">7<span className="unit">d</span></div><div className="stat-strip-label">Go-live médio</div></div>
+              <div><div className="stat-strip-num">28</div><div className="stat-strip-label">Plataformas integradas</div></div>
+              <div><div className="stat-strip-num">11<span className="unit">h</span></div><div className="stat-strip-label">Cut-off same-day SP</div></div>
+              <div><div className="stat-strip-num">0,8<span className="unit">%</span></div><div className="stat-strip-label">Erro picking</div></div>
+            </div>
           </div>
         </div>
       </section>
@@ -53,19 +58,25 @@ export default function Page() {
             <p>Aplicativos oficiais com instalação por OAuth. Sem desenvolvimento, sem middleware, sem fila técnica.</p>
           </div>
 
-          <div className="grid-4">
-            <div className="card reveal text-center" style={{ padding: '28px 18px' }}><div style={{ fontFamily: 'Sora,sans-serif', fontWeight: 800, fontSize: 22, color: 'var(--branco)' }}>Shopify</div><span className="pill green" style={{ marginTop: 10, display: 'inline-block' }}>CERTIFICADO</span></div>
-            <div className="card reveal text-center" style={{ padding: '28px 18px' }}><div style={{ fontFamily: 'Sora,sans-serif', fontWeight: 800, fontSize: 22, color: 'var(--branco)' }}>VTEX</div><span className="pill green" style={{ marginTop: 10, display: 'inline-block' }}>CERTIFICADO</span></div>
-            <div className="card reveal text-center" style={{ padding: '28px 18px' }}><div style={{ fontFamily: 'Sora,sans-serif', fontWeight: 800, fontSize: 22, color: 'var(--branco)' }}>Magento</div><span className="pill green" style={{ marginTop: 10, display: 'inline-block' }}>CERTIFICADO</span></div>
-            <div className="card reveal text-center" style={{ padding: '28px 18px' }}><div style={{ fontFamily: 'Sora,sans-serif', fontWeight: 800, fontSize: 22, color: 'var(--branco)' }}>Tray</div><span className="pill green" style={{ marginTop: 10, display: 'inline-block' }}>CERTIFICADO</span></div>
-            <div className="card reveal text-center" style={{ padding: '28px 18px' }}><div style={{ fontFamily: 'Sora,sans-serif', fontWeight: 800, fontSize: 22, color: 'var(--branco)' }}>Nuvemshop</div><span className="pill">ATIVO</span></div>
-            <div className="card reveal text-center" style={{ padding: '28px 18px' }}><div style={{ fontFamily: 'Sora,sans-serif', fontWeight: 800, fontSize: 22, color: 'var(--branco)' }}>Bling</div><span className="pill">ATIVO</span></div>
-            <div className="card reveal text-center" style={{ padding: '28px 18px' }}><div style={{ fontFamily: 'Sora,sans-serif', fontWeight: 800, fontSize: 22, color: 'var(--branco)' }}>Tiny</div><span className="pill">ATIVO</span></div>
-            <div className="card reveal text-center" style={{ padding: '28px 18px' }}><div style={{ fontFamily: 'Sora,sans-serif', fontWeight: 800, fontSize: 22, color: 'var(--branco)' }}>Conta Azul</div><span className="pill">ATIVO</span></div>
-            <div className="card reveal text-center" style={{ padding: '28px 18px' }}><div style={{ fontFamily: 'Sora,sans-serif', fontWeight: 800, fontSize: 22, color: 'var(--branco)' }}>SAP</div><span className="pill orange">ENTERPRISE</span></div>
-            <div className="card reveal text-center" style={{ padding: '28px 18px' }}><div style={{ fontFamily: 'Sora,sans-serif', fontWeight: 800, fontSize: 22, color: 'var(--branco)' }}>Oracle</div><span className="pill orange">ENTERPRISE</span></div>
-            <div className="card reveal text-center" style={{ padding: '28px 18px' }}><div style={{ fontFamily: 'Sora,sans-serif', fontWeight: 800, fontSize: 22, color: 'var(--branco)' }}>TOTVS</div><span className="pill orange">ENTERPRISE</span></div>
-            <div className="card reveal text-center" style={{ padding: '28px 18px' }}><div style={{ fontFamily: 'Sora,sans-serif', fontWeight: 800, fontSize: 22, color: 'var(--branco)' }}>Mercado Livre</div><span className="pill">ATIVO</span></div>
+          <div className="integration-panel reveal">
+            <div className="integration-group">
+              <div className="integration-tier"><span className="pill green">CERTIFICADO</span> E-commerce</div>
+              <div className="integration-tags">
+                <span>Shopify</span><span>VTEX</span><span>Magento</span><span>Tray</span>
+              </div>
+            </div>
+            <div className="integration-group">
+              <div className="integration-tier"><span className="pill">ATIVO</span> Marketplaces & ERPs</div>
+              <div className="integration-tags">
+                <span>Nuvemshop</span><span>Bling</span><span>Tiny</span><span>Conta Azul</span><span>Mercado Livre</span>
+              </div>
+            </div>
+            <div className="integration-group">
+              <div className="integration-tier"><span className="pill orange">ENTERPRISE</span> ERPs corporativos</div>
+              <div className="integration-tags">
+                <span>SAP</span><span>Oracle</span><span>TOTVS</span>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -74,20 +85,52 @@ export default function Page() {
         <div className="container">
           <div className="section-head reveal">
             <div className="eyebrow">Fluxo de fulfillment</div>
-            <h2>Do pedido na loja ao unboxing 6 etapas, zero atrito.</h2>
+            <h2>Do pedido na loja ao unboxing — 6 etapas, zero atrito.</h2>
           </div>
-          <div className="process-steps">
-            <div className="process-step reveal"><h4>Pedido criado</h4><p>Webhook chega no Navor OS em <strong style={{ color: 'var(--branco)' }}>{'<'} 2 segundos</strong> após a venda na sua loja.</p></div>
-            <div className="process-step reveal"><h4>Validação</h4><p>Antifraude, conferência de estoque, alocação automática ao hub mais próximo do destinatário.</p></div>
-            <div className="process-step reveal"><h4>Picking</h4><p>Em até 4h em horário comercial. Picking por voz ou luz, conferência por código de barras.</p></div>
-            <div className="process-step reveal"><h4>Embalagem</h4><p>Embalagem com sua identidade (branded). Brindes, papel de seda, manual tudo configurável.</p></div>
-          </div>
-          <div className="process-steps" style={{ marginTop: 24 }}>
-            <div className="process-step reveal" style={{ counterReset: 'step 4' }}><h4>Expedição</h4><p>Modal escolhido por algoritmo (rodoviário, aéreo same-day, motoboy). Lacre e foto de saída.</p></div>
-            <div className="process-step reveal" style={{ counterReset: 'step 5' }}><h4>Trânsito</h4><p>Rastreamento white-label, atualização a cada 15s, notificações automáticas ao destinatário.</p></div>
-            <div className="process-step reveal" style={{ counterReset: 'step 6' }}><h4>Entrega</h4><p>Foto de comprovação, assinatura digital, NPS automático ao destinatário 24h depois.</p></div>
-            <div className="process-step reveal" style={{ counterReset: 'step 7' }}><h4>Reverso (se houver)</h4><p>Cliente final solicita devolução pelo seu site → coleta agendada → análise → reintegração ou descarte.</p></div>
-          </div>
+          <ol className="milestones reveal" style={{ gridTemplateColumns: 'repeat(6, 1fr)' }}>
+            <li>
+              <div className="milestone-year">01</div>
+              <div className="milestone-content">
+                <div className="milestone-title">Pedido criado</div>
+                <div className="milestone-text">Webhook no Navor OS em &lt; 2s após a venda.</div>
+              </div>
+            </li>
+            <li>
+              <div className="milestone-year">02</div>
+              <div className="milestone-content">
+                <div className="milestone-title">Validação & alocação</div>
+                <div className="milestone-text">Antifraude, conferência de estoque, alocação ao hub mais próximo.</div>
+              </div>
+            </li>
+            <li>
+              <div className="milestone-year">03</div>
+              <div className="milestone-content">
+                <div className="milestone-title">Picking</div>
+                <div className="milestone-text">Em até 4h em horário comercial. Por voz ou luz, conferência por código.</div>
+              </div>
+            </li>
+            <li>
+              <div className="milestone-year">04</div>
+              <div className="milestone-content">
+                <div className="milestone-title">Embalagem branded</div>
+                <div className="milestone-text">Sua identidade — caixa, brindes, papel de seda, manual configuráveis.</div>
+              </div>
+            </li>
+            <li>
+              <div className="milestone-year">05</div>
+              <div className="milestone-content">
+                <div className="milestone-title">Expedição multimodal</div>
+                <div className="milestone-text">Modal escolhido por algoritmo, lacre e foto de saída.</div>
+              </div>
+            </li>
+            <li>
+              <div className="milestone-year">06</div>
+              <div className="milestone-content">
+                <div className="milestone-title">Entrega + reverso</div>
+                <div className="milestone-text">Foto, assinatura, NPS 24h depois. Devolução com coleta agendada.</div>
+              </div>
+            </li>
+          </ol>
         </div>
       </section>
 
@@ -104,11 +147,10 @@ export default function Page() {
                 <li>✓ Cartão de agradecimento, brindes, amostras</li>
                 <li>✓ Tracking page white-label (URL custom)</li>
                 <li>✓ E-mails transacionais com sua identidade</li>
-                <li>✓ App Navor "invisível" você nunca aparece</li>
+                <li>✓ App Navor "invisível" — você nunca aparece</li>
               </ul>
             </div>
             <div className="reveal" style={{ background: 'linear-gradient(135deg, rgba(15,42,82,.95), rgba(10,31,61,.86)), var(--img-fulfillment) center/cover no-repeat', borderRadius: 24, padding: 48, border: '1px solid rgba(0,0,0,.55)', position: 'relative', overflow: 'hidden' }}>
-              <div style={{ display: 'none' }}></div>
               <div style={{ position: 'relative', zIndex: 1 }}>
                 <div style={{ background: 'rgba(0,0,0,.4)', padding: 24, borderRadius: 16, marginBottom: 16, fontFamily: 'JetBrains Mono,monospace', fontSize: 12, lineHeight: 1.8, color: 'var(--cinza-claro)', border: '1px solid rgba(0,0,0,.5)' }}>
                   <div style={{ color: 'var(--cinza-med)' }}>// EMAIL DE EXPEDIÇÃO</div>
@@ -143,33 +185,33 @@ export default function Page() {
               <div className="pill" style={{ marginBottom: 16 }}>STARTER</div>
               <h3 style={{ marginBottom: 8 }}>Pay-per-pedido</h3>
               <p style={{ marginBottom: 24 }}>Tarifa por pedido processado, sem custo fixo. Ideal para começar e validar.</p>
-              <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 10, fontSize: 13, color: 'var(--cinza-med)' }}>
-                <li>✓ Até 5.000 pedidos/mês</li>
-                <li>✓ Espaço compartilhado</li>
-                <li>✓ Suporte por email</li>
-                <li>✓ Onboarding em 7 dias</li>
+              <ul className="card-bullets">
+                <li>Até 5.000 pedidos/mês</li>
+                <li>Espaço compartilhado</li>
+                <li>Suporte por email</li>
+                <li>Onboarding em 7 dias</li>
               </ul>
             </div>
             <div className="card reveal" style={{ padding: 36, borderColor: 'var(--laranja)', boxShadow: '0 0 40px rgba(255,107,26,.15)' }}>
-              <div className="pill orange" style={{ marginBottom: 16 }}>SCALE POPULAR</div>
+              <div className="pill orange" style={{ marginBottom: 16 }}>SCALE · POPULAR</div>
               <h3 style={{ marginBottom: 8 }}>Híbrido fixo + variável</h3>
               <p style={{ marginBottom: 24 }}>Tarifa por pedido + assinatura mensal. Para operações em crescimento sustentado.</p>
-              <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 10, fontSize: 13, color: 'var(--cinza-med)' }}>
-                <li>✓ 5.000 a 50.000 pedidos/mês</li>
-                <li>✓ Zona dedicada física</li>
-                <li>✓ CSM dedicado</li>
-                <li>✓ Branded packaging incluso</li>
+              <ul className="card-bullets">
+                <li>5.000 a 50.000 pedidos/mês</li>
+                <li>Zona dedicada física</li>
+                <li>CSM dedicado</li>
+                <li>Branded packaging incluso</li>
               </ul>
             </div>
             <div className="card reveal" style={{ padding: 36 }}>
               <div className="pill" style={{ marginBottom: 16 }}>ENTERPRISE</div>
               <h3 style={{ marginBottom: 8 }}>Operação dedicada</h3>
               <p style={{ marginBottom: 24 }}>Hub exclusivo ou squad dedicada. SLA contratual com bonificação.</p>
-              <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 10, fontSize: 13, color: 'var(--cinza-med)' }}>
-                <li>✓ 50.000+ pedidos/mês</li>
-                <li>✓ Hub ou área exclusiva</li>
-                <li>✓ Squad técnica dedicada</li>
-                <li>✓ SLA contratual e bonificação</li>
+              <ul className="card-bullets">
+                <li>50.000+ pedidos/mês</li>
+                <li>Hub ou área exclusiva</li>
+                <li>Squad técnica dedicada</li>
+                <li>SLA contratual e bonificação</li>
               </ul>
             </div>
           </div>

@@ -2,10 +2,13 @@ import Link from 'next/link';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 
-export const metadata = {
-  title: 'Armazenagem Navor',
+import { buildPageMetadata } from '@/shared/seo/metadata';
+
+export const metadata = buildPageMetadata({
+  title: 'Armazenagem',
   description: 'Armazenagem inteligente Navor: picking por luz e voz, AGVs, drones de inventário e acurácia ≥ 99,7%.',
-};
+  path: '/armazenagem',
+});
 
 export default function Page() {
   return (
@@ -36,11 +39,13 @@ export default function Page() {
 
       <section>
         <div className="container">
-          <div className="grid-4">
-            <div className="stat-box reveal"><div className="stat-num">99,7<span className="unit">%</span></div><div className="stat-label">Acurácia mínima contratual</div></div>
-            <div className="stat-box reveal"><div className="stat-num">4.200</div><div className="stat-label">Picks/hora · hub flagship</div></div>
-            <div className="stat-box reveal"><div className="stat-num">24</div><div className="stat-label">AGVs ativos · Cajamar</div></div>
-            <div className="stat-box reveal"><div className="stat-num">12<span className="unit">s</span></div><div className="stat-label">Tempo médio por pick</div></div>
+          <div className="reveal" style={{ maxWidth: 920, margin: '0 auto' }}>
+            <div className="stat-strip" style={{ gridTemplateColumns: 'repeat(4, 1fr)' }}>
+              <div><div className="stat-strip-num">99,7<span className="unit">%</span></div><div className="stat-strip-label">Acurácia mínima contratual</div></div>
+              <div><div className="stat-strip-num">4.200</div><div className="stat-strip-label">Picks/hora · hub flagship</div></div>
+              <div><div className="stat-strip-num">24</div><div className="stat-strip-label">AGVs ativos · Cajamar</div></div>
+              <div><div className="stat-strip-num">12<span className="unit">s</span></div><div className="stat-strip-label">Tempo médio por pick</div></div>
+            </div>
           </div>
         </div>
       </section>
@@ -52,13 +57,43 @@ export default function Page() {
             <h2>Operamos toda classe de carga exceto a que não cuidaríamos do nosso próprio negócio.</h2>
           </div>
 
-          <div className="grid-3">
-            <div className="card reveal"><div className="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="3" y="3" width="18" height="18" rx="2" /></svg></div><h3>Carga seca</h3><p>Estanteria porta-pallet, drive-in, push-back. Para indústria, e-commerce e bens duráveis.</p></div>
-            <div className="card reveal"><div className="card-icon cyan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M2 12h20M12 2v20" /></svg></div><h3>Cadeia fria 2-8°C</h3><p>Câmaras GDP-certificadas, monitoramento contínuo IoT, gerador redundante, alarme em desvio.</p></div>
-            <div className="card reveal"><div className="card-icon cyan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M2 12h20" /></svg></div><h3>Congelados -18°C</h3><p>Zonas dedicadas com antessala de transição, controle de umidade, calçados antiderrapantes para equipe.</p></div>
-            <div className="card reveal"><div className="card-icon green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M12 2L4 7v6c0 5 3.5 9 8 11 4.5-2 8-6 8-11V7l-8-5z" /></svg></div><h3>Carga controlada</h3><p>Produtos químicos (ADR), defensivos agrícolas. Cells dedicadas, ventilação, contenção primária e secundária.</p></div>
-            <div className="card reveal"><div className="card-icon" style={{ background: 'rgba(201,169,97,.1)', color: 'var(--dourado)' }}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="3" y="11" width="18" height="11" rx="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg></div><h3>Sala-cofre</h3><p>Carga de alto valor: eletrônicos premium, joalherias, peças sensíveis. Biometria, câmeras 4K com IA, lacre serializado.</p></div>
-            <div className="card reveal"><div className="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="10" /><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" /></svg></div><h3>Alfandegado</h3><p>Recintos especiais em Itajaí e Cajamar. Mercadoria importada armazenada com suspensão tributária.</p></div>
+          <div className="grid-2">
+            <div className="card reveal" style={{ textAlign: 'left' }}>
+              <div className="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="3" y="3" width="18" height="18" rx="2" /></svg></div>
+              <h3>Carga seca + alfandegada</h3>
+              <ul className="card-bullets">
+                <li>Estanteria porta-pallet, drive-in e push-back para indústria, e-commerce e bens duráveis</li>
+                <li>Recintos especiais em Itajaí e Cajamar para mercadoria importada com suspensão tributária</li>
+                <li>Desembaraço e DUE eletrônico integrados ao Navor OS</li>
+              </ul>
+            </div>
+            <div className="card reveal" style={{ textAlign: 'left' }}>
+              <div className="card-icon cyan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M2 12h20M12 2v20" /></svg></div>
+              <h3>Cadeia fria 2-8°C e congelados -18°C</h3>
+              <ul className="card-bullets">
+                <li>Câmaras GDP-certificadas com monitoramento contínuo IoT e gerador redundante</li>
+                <li>Antessala de transição e controle de umidade para -18°C</li>
+                <li>Alarme em desvio térmico e calçados antiderrapantes para equipe</li>
+              </ul>
+            </div>
+            <div className="card reveal" style={{ textAlign: 'left' }}>
+              <div className="card-icon green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M12 2L4 7v6c0 5 3.5 9 8 11 4.5-2 8-6 8-11V7l-8-5z" /></svg></div>
+              <h3>Carga controlada</h3>
+              <ul className="card-bullets">
+                <li>Produtos químicos ADR e defensivos agrícolas em cells dedicadas</li>
+                <li>Ventilação forçada, contenção primária e secundária</li>
+                <li>Equipe treinada NR-20 com apólice específica por classe</li>
+              </ul>
+            </div>
+            <div className="card reveal" style={{ textAlign: 'left' }}>
+              <div className="card-icon" style={{ background: 'rgba(201,169,97,.1)', color: 'var(--dourado)' }}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="3" y="11" width="18" height="11" rx="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg></div>
+              <h3>Sala-cofre · alto valor</h3>
+              <ul className="card-bullets">
+                <li>Eletrônicos premium, joalherias e peças sensíveis</li>
+                <li>Biometria, câmeras 4K com IA e lacre serializado</li>
+                <li>Apólice dedicada para cargas high-end</li>
+              </ul>
+            </div>
           </div>
         </div>
       </section>
@@ -133,10 +168,14 @@ export default function Page() {
             <h2>Inventário cíclico, contínuo, sem parar a operação.</h2>
             <p>Acabou a era da contagem anual com operação congelada. Inventariamos enquanto entregamos.</p>
           </div>
-          <div className="grid-3">
-            <div className="card reveal"><div className="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" /></svg></div><h3>Contagem cíclica</h3><p>Cada SKU é recontado de acordo com sua classe ABC: A mensal, B trimestral, C semestral. Plano automatizado.</p></div>
-            <div className="card reveal"><div className="card-icon cyan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" /><polyline points="22 4 12 14.01 9 11.01" /></svg></div><h3>Reconciliação ERP-WMS</h3><p>Sincronização automática a cada 5 minutos entre WMS Navor e seu ERP. Discrepâncias geram alerta imediato.</p></div>
-            <div className="card reveal"><div className="card-icon green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M3 3v18h18" /><path d="M7 14l4-4 4 4 5-5" /></svg></div><h3>Relatórios de acurácia</h3><p>Dashboard contínuo com acurácia por SKU, por posição, por categoria. Plano de ação automático para itens críticos.</p></div>
+
+          <div className="exec-row reveal">
+            <h4>Como mantemos a acurácia ≥ 99,7%</h4>
+            <ul>
+              <li><strong>Contagem cíclica por classe ABC</strong> — A mensal, B trimestral, C semestral, com plano automatizado.</li>
+              <li><strong>Reconciliação ERP-WMS a cada 5 minutos</strong> — discrepâncias entre WMS Navor e seu ERP geram alerta imediato.</li>
+              <li><strong>Relatórios de acurácia contínuos</strong> — dashboard por SKU, posição e categoria com plano de ação automático para itens críticos.</li>
+            </ul>
           </div>
         </div>
       </section>

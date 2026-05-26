@@ -1,12 +1,44 @@
 import './globals.css';
 import NavorScripts from '@/components/NavorScripts';
+import { siteConfig } from '@/shared/config/site';
+import { JsonLd } from '@/shared/seo/JsonLd';
+import { organizationSchema, websiteSchema } from '@/shared/seo/schema';
 
 export const metadata = {
-  title: 'Navor Inteligência logística em movimento',
-  description:
-    'Centros logísticos, fulfillment e distribuição operados por dados. Para empresas que tratam logística como vantagem competitiva.',
+  metadataBase: new URL(siteConfig.url),
+  title: {
+    default: 'Navor — Inteligência logística em movimento',
+    template: `%s | ${siteConfig.name}`,
+  },
+  description: siteConfig.description,
+  applicationName: siteConfig.name,
+  authors: [{ name: siteConfig.legalName, url: siteConfig.url }],
+  publisher: siteConfig.legalName,
+  alternates: { canonical: siteConfig.url },
   icons: {
     icon: '/Imagens/navor-favicon.svg',
+  },
+  openGraph: {
+    title: 'Navor — Inteligência logística em movimento',
+    description: siteConfig.description,
+    url: siteConfig.url,
+    siteName: siteConfig.name,
+    locale: siteConfig.ogLocale,
+    type: 'website',
+    images: [
+      { url: `${siteConfig.url}${siteConfig.defaultOgImage}`, width: 1200, height: 630 },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Navor — Inteligência logística em movimento',
+    description: siteConfig.description,
+    images: [`${siteConfig.url}${siteConfig.defaultOgImage}`],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1 },
   },
 };
 
@@ -27,6 +59,8 @@ export default function RootLayout({ children }) {
           href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
           rel="stylesheet"
         />
+        <JsonLd data={organizationSchema} />
+        <JsonLd data={websiteSchema} />
       </head>
       <body>
         {/* Mark <html> as JS-driven SYNCHRONOUSLY before body content parses,

@@ -2,10 +2,13 @@ import Link from 'next/link';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 
-export const metadata = {
-  title: 'Cases Navor',
+import { buildPageMetadata } from '@/shared/seo/metadata';
+
+export const metadata = buildPageMetadata({
+  title: 'Cases',
   description: 'Cases de clientes Navor: e-commerce, indústria farma, D2C premium, indústria pesada. Métricas reais, resultados comprovados.',
-};
+  path: '/cases',
+});
 
 export default function Page() {
   return (
@@ -28,8 +31,31 @@ export default function Page() {
         </div>
       </section>
 
+      <section>
+        <div className="container">
+          <div className="reveal" style={{ maxWidth: 920, margin: '0 auto' }}>
+            <div className="stat-strip" style={{ gridTemplateColumns: 'repeat(4, 1fr)' }}>
+              <div><div className="stat-strip-num">99,2<span className="unit">%</span></div><div className="stat-strip-label">OTIF médio (base toda)</div></div>
+              <div><div className="stat-strip-num">38<span className="unit">min</span></div><div className="stat-strip-label">OCT médio (pedido→saída)</div></div>
+              <div><div className="stat-strip-num">99,7<span className="unit">%</span></div><div className="stat-strip-label">Acurácia de inventário</div></div>
+              <div><div className="stat-strip-num">76</div><div className="stat-strip-label">NPS empresarial</div></div>
+              <div><div className="stat-strip-num">0,12<span className="unit">%</span></div><div className="stat-strip-label">Taxa de avaria</div></div>
+              <div><div className="stat-strip-num">94<span className="unit">%</span></div><div className="stat-strip-label">Retenção anual</div></div>
+              <div><div className="stat-strip-num">142</div><div className="stat-strip-label">Clientes ativos B2B</div></div>
+              <div><div className="stat-strip-num">18<span className="unit">M</span></div><div className="stat-strip-label">Pedidos processados/ano</div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section id="cases-grid" className="cases">
         <div className="container">
+          <div className="section-head reveal">
+            <div className="eyebrow">Cases por vertical</div>
+            <h2>Seis operações em seis setores diferentes — mesmo padrão de execução.</h2>
+            <p>Cada card é um cliente real, com métricas auditadas e permissão de publicação.</p>
+          </div>
+
           <div className="cases-grid">
             <article className="case-card reveal">
               <span className="case-tag">E-commerce</span>
@@ -72,93 +98,29 @@ export default function Page() {
             </article>
 
             <article className="case-card reveal">
-              <span className="case-tag">Marketplace</span>
-              <div className="case-metric">2,1<span className="unit">x</span></div>
-              <h3>Capacidade em Black Friday</h3>
-              <p>Marketplace de moda dobrou capacidade operacional em peak season sem investimento em CAPEX próprio apenas Navor.</p>
-              <div className="case-footer"><span className="mono">220k pedidos/dia</span> · <span className="mono">peak 11/2024</span></div>
-            </article>
-
-            <article className="case-card reveal">
-              <span className="case-tag">Importador</span>
-              <div className="case-metric">-46<span className="unit">%</span></div>
-              <h3>Tempo médio porto-distribuição</h3>
-              <p>Importador de eletrônicos integrou armazém alfandegado Itajaí + malha nacional Navor, eliminando 3 etapas de movimentação.</p>
-              <div className="case-footer"><span className="mono">Santos/Itajaí</span> · <span className="mono">DUE digital</span></div>
-            </article>
-
-            <article className="case-card reveal">
               <span className="case-tag">Cosmético D2C</span>
               <div className="case-metric">+340<span className="unit">%</span></div>
               <h3>Volume processado em 12 meses</h3>
               <p>Marca de cosméticos passou de 4.000 para 17.500 pedidos/mês sem mudar de provedor escala absorvida pela operação Navor.</p>
               <div className="case-footer"><span className="mono">VTEX integração</span> · <span className="mono">white-label</span></div>
             </article>
-
-            <article className="case-card reveal">
-              <span className="case-tag">Fashion premium</span>
-              <div className="case-metric">2,4<span className="unit">h</span></div>
-              <h3>Janela média same-day SP</h3>
-              <p>Marca de luxo passou a oferecer same-day delivery em SP capital com janela de 2-4h escolhida pelo cliente final.</p>
-              <div className="case-footer"><span className="mono">cut-off 11h</span> · <span className="mono">premium UX</span></div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section>
-        <div className="container">
-          <div className="section-head reveal">
-            <div className="eyebrow">Métricas agregadas</div>
-            <h2>O que entregamos para a base toda de clientes ativos.</h2>
-            <p>Médias contratuais (não cherry-picked): performance consolidada dos últimos 12 meses, todos os clientes.</p>
-          </div>
-          <div className="grid-4">
-            <div className="stat-box reveal"><div className="stat-num">99,2<span className="unit">%</span></div><div className="stat-label">OTIF médio (base toda)</div></div>
-            <div className="stat-box reveal"><div className="stat-num">38<span className="unit">min</span></div><div className="stat-label">OCT médio (pedido→saída)</div></div>
-            <div className="stat-box reveal"><div className="stat-num">99,7<span className="unit">%</span></div><div className="stat-label">Acurácia de inventário</div></div>
-            <div className="stat-box reveal"><div className="stat-num">76</div><div className="stat-label">NPS empresarial</div></div>
-            <div className="stat-box reveal"><div className="stat-num">0,12<span className="unit">%</span></div><div className="stat-label">Taxa de avaria</div></div>
-            <div className="stat-box reveal"><div className="stat-num">94<span className="unit">%</span></div><div className="stat-label">Retenção anual</div></div>
-            <div className="stat-box reveal"><div className="stat-num">142</div><div className="stat-label">Clientes ativos B2B</div></div>
-            <div className="stat-box reveal"><div className="stat-num">18<span className="unit">M</span></div><div className="stat-label">Pedidos processados/ano</div></div>
           </div>
         </div>
       </section>
 
       <section className="alt">
         <div className="container">
-          <div className="section-head center reveal">
+          <div className="section-head reveal">
             <div className="eyebrow">Depoimentos</div>
             <h2>O que diretores de Supply Chain falam de nós.</h2>
+            <p>Três falas recorrentes que ouvimos de quem opera com a Navor há mais de um ano.</p>
           </div>
-          <div className="grid-3">
-            <div className="card reveal" style={{ padding: 32 }}>
-              <svg viewBox="0 0 24 24" fill="none" stroke="var(--laranja)" strokeWidth="2" style={{ width: 32, height: 32, marginBottom: 18 }}><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z" /><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z" /></svg>
-              <p style={{ fontSize: 16, color: 'var(--cinza-claro)', marginBottom: 24, fontStyle: 'italic' }}>"Em 18 meses a Navor virou nossa operação logística inteira. Não consigo mais imaginar voltar para um 3PL tradicional o nível de transparência muda o jogo."</p>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
-                <div className="leader-avatar" style={{ width: 48, height: 48, fontSize: 16, margin: 0 }}>LP</div>
-                <div><div style={{ fontWeight: 600, color: 'var(--branco)' }}>Lucas Pavão</div><div style={{ fontSize: 12, color: 'var(--cinza-med)' }}>COO · Vektra Indústria</div></div>
-              </div>
-            </div>
-
-            <div className="card reveal" style={{ padding: 32 }}>
-              <svg viewBox="0 0 24 24" fill="none" stroke="var(--laranja)" strokeWidth="2" style={{ width: 32, height: 32, marginBottom: 18 }}><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z" /><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z" /></svg>
-              <p style={{ fontSize: 16, color: 'var(--cinza-claro)', marginBottom: 24, fontStyle: 'italic' }}>"A API deles é genuinamente boa. Integramos em 4 dias o que estimava em 6 semanas. Documentação clara, suporte técnico que entende do produto."</p>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
-                <div className="leader-avatar" style={{ width: 48, height: 48, fontSize: 16, margin: 0 }}>FR</div>
-                <div><div style={{ fontWeight: 600, color: 'var(--branco)' }}>Fernanda Resende</div><div style={{ fontSize: 12, color: 'var(--cinza-med)' }}>Head de Tecnologia · Norda</div></div>
-              </div>
-            </div>
-
-            <div className="card reveal" style={{ padding: 32 }}>
-              <svg viewBox="0 0 24 24" fill="none" stroke="var(--laranja)" strokeWidth="2" style={{ width: 32, height: 32, marginBottom: 18 }}><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z" /><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z" /></svg>
-              <p style={{ fontSize: 16, color: 'var(--cinza-claro)', marginBottom: 24, fontStyle: 'italic' }}>"O reporting executivo mensal é o melhor que vi. Cheguei pra reunião com o board sabendo exatamente o que dizer sem montar slide do zero."</p>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
-                <div className="leader-avatar" style={{ width: 48, height: 48, fontSize: 16, margin: 0 }}>MC</div>
-                <div><div style={{ fontWeight: 600, color: 'var(--branco)' }}>Marcos Castro</div><div style={{ fontSize: 12, color: 'var(--cinza-med)' }}>CFO · Atlântida Farma</div></div>
-              </div>
-            </div>
+          <div className="card reveal" style={{ textAlign: 'left', maxWidth: 920, margin: '0 auto' }}>
+            <ul className="card-bullets">
+              <li><strong style={{ color: 'var(--branco)' }}>Lucas Pavão · COO, Vektra Indústria</strong> — "Em 18 meses a Navor virou nossa operação logística inteira. Não consigo mais imaginar voltar para um 3PL tradicional o nível de transparência muda o jogo."</li>
+              <li><strong style={{ color: 'var(--branco)' }}>Fernanda Resende · Head de Tecnologia, Norda</strong> — "A API deles é genuinamente boa. Integramos em 4 dias o que estimava em 6 semanas. Documentação clara, suporte técnico que entende do produto."</li>
+              <li><strong style={{ color: 'var(--branco)' }}>Marcos Castro · CFO, Atlântida Farma</strong> — "O reporting executivo mensal é o melhor que vi. Cheguei pra reunião com o board sabendo exatamente o que dizer sem montar slide do zero."</li>
+            </ul>
           </div>
         </div>
       </section>
