@@ -5,7 +5,7 @@ export default function Header({ active }) {
     <header id="header">
       <div className="nav-inner">
         <Link href="/" className="logo" aria-label="Navor voltar ao topo">
-          <img src="/Imagens/navor-logo.svg" alt="Navor" className="logo-img" />
+          <img src="/Imagens/navor-logo.svg" alt="Navor" className="logo-img" width="170" height="36" />
         </Link>
         <nav aria-label="Principal">
           <ul>

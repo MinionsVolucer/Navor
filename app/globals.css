@@ -59,7 +59,7 @@
   --img-highway: url('https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=1800&q=80');
   --img-security: url('https://images.unsplash.com/photo-1592838064575-70ed626d3a0e?auto=format&fit=crop&w=1800&q=80');
   --img-shelves: url('https://images.unsplash.com/photo-1606964212858-c215029db704?auto=format&fit=crop&w=1800&q=80');
-  --img-site-bg: url('/Imagens/site-bg.png');
+  --img-site-bg: url('/Imagens/site-bg.webp');
   --img-unique-01: url('https://images.unsplash.com/photo-1587293852726-70cdb56c2866?auto=format&fit=crop&w=1800&q=80');
   --img-unique-02: url('https://images.unsplash.com/photo-1566576721346-d4a3b4eaeb55?auto=format&fit=crop&w=1800&q=80');
   --img-unique-03: url('https://images.unsplash.com/photo-1518527989017-5baca7a58d3c?auto=format&fit=crop&w=1800&q=80');
@@ -665,7 +665,7 @@ nav a:hover::after, nav a.active::after { width: 100%; }
   content: '';
   position: absolute;
   inset: auto 0 0;
-  height: 34%;
+  height: clamp(160px, 28vh, 240px);
   background: linear-gradient(180deg, transparent 0%, var(--grafite) 100%);
   pointer-events: none;
 }
@@ -4420,6 +4420,12 @@ section.diff-section::before {
   gap: 10px;
   flex-shrink: 0;
 }
+/* WCAG AA contrast: black text + bold on orange instead of white. */
+.cookie-banner-actions .btn-primary {
+  color: #0a0a0c;
+  font-weight: 700;
+}
+.cookie-banner-actions .btn-primary:hover { color: #0a0a0c; }
 
 .cookie-fab {
   position: fixed;
