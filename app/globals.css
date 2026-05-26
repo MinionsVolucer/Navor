@@ -82,7 +82,7 @@ html { scroll-behavior: smooth; }
 }
 
 body {
-  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-family: var(--font-inter), 'Inter', system-ui, -apple-system, sans-serif;
   background-color: var(--grafite);
   color: var(--cinza-claro);
   line-height: 1.6;
@@ -96,13 +96,13 @@ img, svg { display: block; max-width: 100%; }
 button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
 
 h1, h2, h3, h4, h5 {
-  font-family: 'Sora', sans-serif;
+  font-family: var(--font-sora), 'Sora', sans-serif;
   color: var(--branco);
   letter-spacing: -0.02em;
   line-height: 1.15;
 }
 
-.mono { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
+.mono { font-family: var(--font-jetmono), 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
 
 .container {
   width: 100%;
@@ -146,7 +146,7 @@ h1, h2, h3, h4, h5 {
   gap: 10px;
   padding: 14px 26px;
   border-radius: var(--radius-md);
-  font-family: 'Sora', sans-serif;
+  font-family: var(--font-sora), 'Sora', sans-serif;
   font-weight: 600;
   font-size: 15px;
   letter-spacing: 0;
@@ -219,7 +219,7 @@ header.scrolled {
   display: flex;
   align-items: center;
   gap: 12px;
-  font-family: 'Sora', sans-serif;
+  font-family: var(--font-sora), 'Sora', sans-serif;
   font-weight: 800;
   font-size: 20px;
   letter-spacing: 0.04em;
@@ -441,7 +441,7 @@ nav a:hover::after, nav a.active::after { width: 100%; }
   header nav.mobile-open .nav-mob-icon svg { width: 18px; height: 18px; }
   header nav.mobile-open .nav-mob-text {
     color: var(--branco);
-    font-family: 'Sora', sans-serif;
+    font-family: var(--font-sora), 'Sora', sans-serif;
     letter-spacing: -0.005em;
   }
 
@@ -592,7 +592,7 @@ nav a:hover::after, nav a.active::after { width: 100%; }
     border-top: 1px solid rgba(0,0,0,.55);
   }
   .nav-mobile-contact a {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-jetmono), 'JetBrains Mono', monospace;
     font-size: 12px;
     color: var(--cinza-med);
     padding: 5px 8px;
@@ -712,7 +712,7 @@ nav a:hover::after, nav a.active::after { width: 100%; }
   font-size: 12px;
   color: var(--cinza-med);
   margin-bottom: 28px;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--font-jetmono), 'JetBrains Mono', monospace;
   letter-spacing: 0.04em;
 }
 .breadcrumbs a:hover { color: var(--ciano); }
@@ -854,7 +854,7 @@ section.petroleo { background: rgba(10,31,61,.76); }
 .stat-box:nth-child(7) { --stat-img: var(--img-security); }
 .stat-box:nth-child(8) { --stat-img: var(--img-port); }
 .stat-num {
-  font-family: 'Sora', sans-serif;
+  font-family: var(--font-sora), 'Sora', sans-serif;
   font-size: 44px;
   font-weight: 800;
   color: var(--branco);
@@ -1006,7 +1006,7 @@ footer.site-footer {
 .footer-cert {
   display: flex;
   gap: 16px;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--font-jetmono), 'JetBrains Mono', monospace;
   font-size: 11px;
   flex-wrap: wrap;
 }
@@ -1132,7 +1132,7 @@ html:not(.js-reveal) .reveal { opacity: 1; transform: none; transition: none; }
 }
 .kpi-cell { text-align: center; }
 .kpi-cell .kpi-num {
-  font-family: 'Sora', sans-serif;
+  font-family: var(--font-sora), 'Sora', sans-serif;
   font-size: 28px;
   font-weight: 800;
   color: var(--branco);
@@ -1178,7 +1178,7 @@ html:not(.js-reveal) .reveal { opacity: 1; transform: none; transition: none; }
   border-bottom: 1px solid rgba(0,0,0,.5);
 }
 .dash-title {
-  font-family: 'Sora', sans-serif;
+  font-family: var(--font-sora), 'Sora', sans-serif;
   font-weight: 700;
   font-size: 14px;
   color: var(--branco);
@@ -1197,7 +1197,7 @@ html:not(.js-reveal) .reveal { opacity: 1; transform: none; transition: none; }
   0%, 100% { opacity: 1; transform: scale(1); }
   50% { opacity: 0.6; transform: scale(0.8); }
 }
-.dash-meta { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--cinza-med); }
+.dash-meta { font-family: var(--font-jetmono), 'JetBrains Mono', monospace; font-size: 11px; color: var(--cinza-med); }
 .dash-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
 .dash-stat {
   background: rgba(0,0,0,.35);
@@ -1213,7 +1213,7 @@ html:not(.js-reveal) .reveal { opacity: 1; transform: none; transition: none; }
   font-weight: 600;
 }
 .dash-stat-value {
-  font-family: 'Sora', sans-serif;
+  font-family: var(--font-sora), 'Sora', sans-serif;
   font-size: 22px;
   font-weight: 700;
   color: var(--branco);
@@ -1244,7 +1244,7 @@ html:not(.js-reveal) .reveal { opacity: 1; transform: none; transition: none; }
   border: 1px solid rgba(255,107,26,.2);
   border-radius: var(--radius-sm);
   padding: 8px 12px;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--font-jetmono), 'JetBrains Mono', monospace;
   font-size: 11px;
   color: var(--laranja);
   display: flex;
@@ -1472,7 +1472,7 @@ html:not(.js-reveal) .reveal { opacity: 1; transform: none; transition: none; }
 .screen-tab { padding: 6px 12px; font-size: 12px; font-weight: 600; color: var(--cinza-med); border-radius: var(--radius-sm); letter-spacing: 0.02em; }
 .screen-tab.active { background: rgba(255,107,26,.12); color: var(--laranja); }
 .screen-search {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--font-jetmono), 'JetBrains Mono', monospace;
   font-size: 11px;
   color: var(--cinza-med);
   padding: 6px 12px;
@@ -1489,7 +1489,7 @@ html:not(.js-reveal) .reveal { opacity: 1; transform: none; transition: none; }
 }
 .screen-card-label { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--cinza-med); font-weight: 600; }
 .screen-card-value {
-  font-family: 'Sora', sans-serif;
+  font-family: var(--font-sora), 'Sora', sans-serif;
   font-size: 28px;
   font-weight: 700;
   color: var(--branco);
@@ -1538,7 +1538,7 @@ html:not(.js-reveal) .reveal { opacity: 1; transform: none; transition: none; }
 .diff-card:nth-child(5) { --diff-img: var(--img-dashboard); }
 .diff-card:nth-child(6) { --diff-img: var(--img-security); }
 .diff-num {
-  font-family: 'Sora', sans-serif;
+  font-family: var(--font-sora), 'Sora', sans-serif;
   font-size: 13px;
   color: var(--laranja);
   font-weight: 700;
@@ -1607,7 +1607,7 @@ section.diff-section::before {
   align-items: start;
 }
 .diff-row-label {
-  font-family: 'Sora', sans-serif;
+  font-family: var(--font-sora), 'Sora', sans-serif;
   font-size: 14px;
   color: var(--laranja);
   font-weight: 700;
@@ -1702,7 +1702,7 @@ section.diff-section::before {
   margin-bottom: 20px;
 }
 .case-metric {
-  font-family: 'Sora', sans-serif;
+  font-family: var(--font-sora), 'Sora', sans-serif;
   font-size: 56px;
   font-weight: 800;
   color: var(--branco);
@@ -1755,7 +1755,7 @@ section.diff-section::before {
 .tracking-input {
   flex: 1;
   min-width: 240px;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--font-jetmono), 'JetBrains Mono', monospace;
   font-size: 15px;
   padding: 14px 18px;
   background: rgba(0,0,0,.4);
@@ -1772,7 +1772,7 @@ section.diff-section::before {
   border: 1px solid rgba(0,0,0,.5);
   border-radius: var(--radius-lg);
   padding: 24px;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--font-jetmono), 'JetBrains Mono', monospace;
   font-size: 13px;
   box-shadow: var(--shadow-md);
 }
@@ -1811,9 +1811,9 @@ section.diff-section::before {
   box-shadow: 0 0 12px rgba(0,194,255,.5);
   animation: pulse 1.5s infinite;
 }
-.tracking-step-content { font-family: 'Inter', sans-serif; }
+.tracking-step-content { font-family: var(--font-inter), 'Inter', sans-serif; }
 .tracking-step-title { font-size: 13px; color: var(--branco); font-weight: 600; }
-.tracking-step-meta { font-size: 11px; color: var(--cinza-med); margin-top: 2px; font-family: 'JetBrains Mono', monospace; }
+.tracking-step-meta { font-size: 11px; color: var(--cinza-med); margin-top: 2px; font-family: var(--font-jetmono), 'JetBrains Mono', monospace; }
 @media (max-width: 960px) {
   .tracking { background-attachment: scroll; }
   .tracking-card { padding: 40px 28px; grid-template-columns: 1fr; gap: 36px; }
@@ -1836,7 +1836,7 @@ section.diff-section::before {
 .coverage-stat:nth-child(3) { --coverage-img: var(--img-highway); }
 .coverage-stat:nth-child(4) { --coverage-img: var(--img-port); }
 .coverage-stat-num {
-  font-family: 'Sora', sans-serif;
+  font-family: var(--font-sora), 'Sora', sans-serif;
   font-size: 36px;
   font-weight: 800;
   color: var(--branco);
@@ -1912,7 +1912,7 @@ section.diff-section::before {
   border-color: rgba(0,0,0,.6);
 }
 .coverage-hub-uf {
-  font-family: 'Sora', sans-serif;
+  font-family: var(--font-sora), 'Sora', sans-serif;
   font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.04em;
@@ -1927,13 +1927,13 @@ section.diff-section::before {
   box-shadow: 0 0 16px rgba(255,107,26,.4);
 }
 .coverage-hub-name {
-  font-family: 'Sora', sans-serif;
+  font-family: var(--font-sora), 'Sora', sans-serif;
   font-weight: 600;
   font-size: 14px;
   color: var(--branco);
 }
 .coverage-hub-tag {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--font-jetmono), 'JetBrains Mono', monospace;
   font-size: 10px;
   font-weight: 600;
   letter-spacing: 0.08em;
@@ -2000,7 +2000,7 @@ section.diff-section::before {
   font-weight: 700;
   padding: 14px;
   border-radius: var(--radius-md);
-  font-family: 'Sora', sans-serif;
+  font-family: var(--font-sora), 'Sora', sans-serif;
   font-size: 15px;
   transition: background var(--t-fast) var(--ease);
 }
@@ -2049,7 +2049,7 @@ section.diff-section::before {
   box-shadow: 0 0 16px rgba(255,107,26,.3);
 }
 .timeline-year {
-  font-family: 'Sora', sans-serif;
+  font-family: var(--font-sora), 'Sora', sans-serif;
   font-size: 22px;
   font-weight: 800;
   color: var(--laranja);
@@ -2087,7 +2087,7 @@ section.diff-section::before {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: 'Sora', sans-serif;
+  font-family: var(--font-sora), 'Sora', sans-serif;
   font-weight: 700;
   font-size: 24px;
   color: var(--branco);
@@ -2131,7 +2131,7 @@ section.diff-section::before {
 .process-step::before {
   counter-increment: step;
   content: counter(step, decimal-leading-zero);
-  font-family: 'Sora', sans-serif;
+  font-family: var(--font-sora), 'Sora', sans-serif;
   font-size: 56px;
   font-weight: 800;
   color: rgba(255,107,26,.15);
@@ -2164,7 +2164,7 @@ section.diff-section::before {
   font-weight: 600;
   color: var(--cinza-med);
   border-radius: var(--radius-sm);
-  font-family: 'Sora', sans-serif;
+  font-family: var(--font-sora), 'Sora', sans-serif;
   transition: all var(--t-fast) var(--ease);
 }
 .tab-nav button.active { background: var(--laranja); color: var(--branco); }
@@ -2192,7 +2192,7 @@ section.diff-section::before {
 }
 .comparison th {
   background: rgba(0,0,0,.35);
-  font-family: 'Sora', sans-serif;
+  font-family: var(--font-sora), 'Sora', sans-serif;
   font-size: 13px;
   font-weight: 700;
   color: var(--branco);
@@ -2219,7 +2219,7 @@ section.diff-section::before {
   width: 100%;
   text-align: left;
   padding: 20px 24px;
-  font-family: 'Sora', sans-serif;
+  font-family: var(--font-sora), 'Sora', sans-serif;
   font-size: 16px;
   font-weight: 600;
   color: var(--branco);
@@ -2262,7 +2262,7 @@ section.diff-section::before {
   border: 1px solid rgba(0,0,0,.5);
   border-radius: var(--radius-md);
   padding: 24px;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--font-jetmono), 'JetBrains Mono', monospace;
   font-size: 13px;
   line-height: 1.7;
   overflow-x: auto;
@@ -2486,7 +2486,7 @@ select option:focus {
   font-weight: 700;
   padding: 14px;
   border-radius: var(--radius-md);
-  font-family: 'Sora', sans-serif;
+  font-family: var(--font-sora), 'Sora', sans-serif;
   font-size: 15px;
   transition: background var(--t-fast) var(--ease);
 }
@@ -2547,14 +2547,14 @@ select option:focus {
   background: linear-gradient(135deg, var(--azul-op), var(--petroleo));
   color: var(--branco);
   display: flex; align-items: center; justify-content: center;
-  font-family: 'Sora', sans-serif;
+  font-family: var(--font-sora), 'Sora', sans-serif;
   font-weight: 800;
   font-size: 18px;
   letter-spacing: 0.02em;
 }
 .hub-item.flagship .hub-pin { background: linear-gradient(135deg, var(--laranja), var(--laranja-2)); box-shadow: var(--glow-orange); }
-.hub-name { font-family: 'Sora', sans-serif; font-weight: 700; font-size: 16px; color: var(--branco); }
-.hub-meta { font-size: 12px; color: var(--cinza-med); font-family: 'JetBrains Mono', monospace; margin-top: 4px; }
+.hub-name { font-family: var(--font-sora), 'Sora', sans-serif; font-weight: 700; font-size: 16px; color: var(--branco); }
+.hub-meta { font-size: 12px; color: var(--cinza-med); font-family: var(--font-jetmono), 'JetBrains Mono', monospace; margin-top: 4px; }
 .hub-tag { font-size: 11px; color: var(--ciano); padding: 4px 10px; background: rgba(0,194,255,.08); border-radius: 4px; font-weight: 600; }
 .hub-item.flagship .hub-tag { color: var(--laranja); background: rgba(255,107,26,.1); }
 @media (max-width: 768px) { .hub-list { grid-template-columns: 1fr; } }
@@ -3425,7 +3425,7 @@ footer.site-footer { background: linear-gradient(180deg, rgba(14,14,16,.96) 0%, 
 }
 .stat-strip > div { display: flex; flex-direction: column; gap: 6px; }
 .stat-strip-num {
-  font-family: 'Sora', sans-serif;
+  font-family: var(--font-sora), 'Sora', sans-serif;
   font-size: clamp(28px, 3.2vw, 38px);
   font-weight: 800;
   color: var(--branco);
@@ -3463,7 +3463,7 @@ footer.site-footer { background: linear-gradient(180deg, rgba(14,14,16,.96) 0%, 
   z-index: 1;
 }
 .milestone-year {
-  font-family: 'Sora', sans-serif;
+  font-family: var(--font-sora), 'Sora', sans-serif;
   font-size: 15px;
   font-weight: 800;
   color: var(--branco);
@@ -3475,7 +3475,7 @@ footer.site-footer { background: linear-gradient(180deg, rgba(14,14,16,.96) 0%, 
   margin-bottom: 14px;
 }
 .milestone-title {
-  font-family: 'Sora', sans-serif;
+  font-family: var(--font-sora), 'Sora', sans-serif;
   font-size: 16px;
   font-weight: 700;
   color: var(--branco);
@@ -3505,7 +3505,7 @@ footer.site-footer { background: linear-gradient(180deg, rgba(14,14,16,.96) 0%, 
   border-left: 2px solid var(--laranja);
 }
 .exec-row h4 {
-  font-family: 'Sora', sans-serif;
+  font-family: var(--font-sora), 'Sora', sans-serif;
   font-size: 12px;
   font-weight: 700;
   letter-spacing: .14em;
@@ -3540,7 +3540,7 @@ footer.site-footer { background: linear-gradient(180deg, rgba(14,14,16,.96) 0%, 
   border-top: 2px solid var(--laranja);
 }
 .principle-num {
-  font-family: 'Sora', sans-serif;
+  font-family: var(--font-sora), 'Sora', sans-serif;
   font-size: 28px;
   font-weight: 800;
   color: var(--laranja);
@@ -3609,7 +3609,7 @@ footer.site-footer { background: linear-gradient(180deg, rgba(14,14,16,.96) 0%, 
   display: flex;
   align-items: center;
   gap: 12px;
-  font-family: 'Sora', sans-serif;
+  font-family: var(--font-sora), 'Sora', sans-serif;
   font-size: 12px;
   font-weight: 700;
   letter-spacing: .12em;
@@ -3628,7 +3628,7 @@ footer.site-footer { background: linear-gradient(180deg, rgba(14,14,16,.96) 0%, 
   background: rgba(0,0,0,.4);
   border: 1px solid rgba(0,0,0,.55);
   border-radius: 10px;
-  font-family: 'Sora', sans-serif;
+  font-family: var(--font-sora), 'Sora', sans-serif;
   font-weight: 700;
   font-size: 14px;
   color: var(--branco);
@@ -3655,7 +3655,7 @@ footer.site-footer { background: linear-gradient(180deg, rgba(14,14,16,.96) 0%, 
 .hub-row:last-child { border-bottom: none; }
 .hub-row:hover { background: rgba(0,0,0,.3); }
 .hub-row .hub-uf {
-  font-family: 'Sora', sans-serif;
+  font-family: var(--font-sora), 'Sora', sans-serif;
   font-size: 12px;
   font-weight: 800;
   letter-spacing: .04em;
@@ -3668,8 +3668,8 @@ footer.site-footer { background: linear-gradient(180deg, rgba(14,14,16,.96) 0%, 
 }
 .hub-row.flagship .hub-uf { background: var(--laranja); }
 .hub-row .hub-info { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.hub-row .hub-info-name { font-family: 'Sora', sans-serif; font-weight: 700; font-size: 15px; color: var(--branco); }
-.hub-row .hub-info-meta { font-size: 12px; color: var(--cinza-med); font-family: 'JetBrains Mono', monospace; }
+.hub-row .hub-info-name { font-family: var(--font-sora), 'Sora', sans-serif; font-weight: 700; font-size: 15px; color: var(--branco); }
+.hub-row .hub-info-meta { font-size: 12px; color: var(--cinza-med); font-family: var(--font-jetmono), 'JetBrains Mono', monospace; }
 .hub-row .hub-status {
   font-size: 10px; font-weight: 700; letter-spacing: .12em;
   color: var(--ciano); padding: 4px 10px; background: rgba(0,194,255,.08); border-radius: 4px;
@@ -3688,7 +3688,7 @@ footer.site-footer { background: linear-gradient(180deg, rgba(14,14,16,.96) 0%, 
 .dv-version-meta { margin-bottom: 36px; max-width: 760px; }
 .dv-version-tag {
   display: inline-block;
-  font-family: 'Sora', sans-serif;
+  font-family: var(--font-sora), 'Sora', sans-serif;
   font-size: 11px;
   font-weight: 700;
   letter-spacing: .14em;
@@ -3749,7 +3749,7 @@ footer.site-footer { background: linear-gradient(180deg, rgba(14,14,16,.96) 0%, 
 .dv1-card-num {
   position: absolute;
   top: 18px; right: 22px;
-  font-family: 'Sora', sans-serif;
+  font-family: var(--font-sora), 'Sora', sans-serif;
   font-size: 32px;
   font-weight: 800;
   color: rgba(255,255,255,.06);
@@ -3757,7 +3757,7 @@ footer.site-footer { background: linear-gradient(180deg, rgba(14,14,16,.96) 0%, 
 }
 .dv1-card-1 .dv1-card-num { font-size: 64px; top: 24px; right: 32px; }
 .dv1-card-label {
-  font-family: 'Sora', sans-serif;
+  font-family: var(--font-sora), 'Sora', sans-serif;
   font-size: 11px;
   font-weight: 700;
   letter-spacing: .12em;
@@ -3823,7 +3823,7 @@ footer.site-footer { background: linear-gradient(180deg, rgba(14,14,16,.96) 0%, 
 .dv2-stepper.visible .dv2-node { opacity: 1; transform: none; }
 .dv2-node-top { display: flex; flex-direction: column; justify-content: flex-end; min-height: 88px; }
 .dv2-node-label {
-  font-family: 'Sora', sans-serif;
+  font-family: var(--font-sora), 'Sora', sans-serif;
   font-size: 10px; font-weight: 700; letter-spacing: .14em;
   color: var(--laranja); margin-bottom: 6px;
 }
@@ -3834,7 +3834,7 @@ footer.site-footer { background: linear-gradient(180deg, rgba(14,14,16,.96) 0%, 
   margin: 0 auto;
   background: linear-gradient(135deg, var(--laranja), var(--laranja-2));
   display: flex; align-items: center; justify-content: center;
-  font-family: 'Sora', sans-serif;
+  font-family: var(--font-sora), 'Sora', sans-serif;
   font-size: 18px; font-weight: 800;
   color: var(--branco);
   box-shadow: 0 6px 16px rgba(255,107,26,.35), inset 0 0 0 4px rgba(14,14,16,1);
@@ -3897,13 +3897,13 @@ footer.site-footer { background: linear-gradient(180deg, rgba(14,14,16,.96) 0%, 
   padding: 22px 28px;
 }
 .dv3-item-num {
-  font-family: 'Sora', sans-serif;
+  font-family: var(--font-sora), 'Sora', sans-serif;
   font-size: 28px; font-weight: 800;
   color: var(--laranja);
   letter-spacing: -.02em;
 }
 .dv3-item-label {
-  font-family: 'Sora', sans-serif;
+  font-family: var(--font-sora), 'Sora', sans-serif;
   font-size: 11px; font-weight: 700; letter-spacing: .14em;
   color: var(--laranja); opacity: .85;
 }
@@ -3982,11 +3982,11 @@ footer.site-footer { background: linear-gradient(180deg, rgba(14,14,16,.96) 0%, 
 .dv4-nav-item.active::before { transform: scaleY(1); }
 .dv4-nav-item.active { background: rgba(22,23,26,.85); color: var(--branco); }
 .dv4-nav-num {
-  font-family: 'Sora', sans-serif;
+  font-family: var(--font-sora), 'Sora', sans-serif;
   font-size: 22px; font-weight: 800;
   color: var(--laranja);
 }
-.dv4-nav-label { font-family: 'Sora', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: .1em; }
+.dv4-nav-label { font-family: var(--font-sora), 'Sora', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: .1em; }
 .dv4-nav-arrow { color: var(--laranja); opacity: 0; transition: opacity .2s var(--ease), transform .25s var(--ease); }
 .dv4-nav-item.active .dv4-nav-arrow { opacity: 1; transform: translateX(2px); }
 
@@ -4019,8 +4019,8 @@ footer.site-footer { background: linear-gradient(180deg, rgba(14,14,16,.96) 0%, 
 }
 .dv4-detail-icon svg { width: 36px; height: 36px; }
 .dv4-detail-meta { display: flex; gap: 14px; align-items: baseline; }
-.dv4-detail-num { font-family: 'Sora', sans-serif; font-size: 40px; font-weight: 800; color: var(--laranja); letter-spacing: -.02em; }
-.dv4-detail-label { font-family: 'Sora', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: .14em; color: var(--laranja); }
+.dv4-detail-num { font-family: var(--font-sora), 'Sora', sans-serif; font-size: 40px; font-weight: 800; color: var(--laranja); letter-spacing: -.02em; }
+.dv4-detail-label { font-family: var(--font-sora), 'Sora', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: .14em; color: var(--laranja); }
 .dv4-detail h4 { font-size: 26px; font-weight: 700; color: var(--branco); margin: 2px 0 8px; }
 .dv4-detail p { font-size: 16px; color: var(--cinza-med); opacity: .9; line-height: 1.6; max-width: 540px; }
 .dv4-detail-progress { display: flex; gap: 8px; margin-top: auto; padding-top: 28px; }
@@ -4085,13 +4085,13 @@ footer.site-footer { background: linear-gradient(180deg, rgba(14,14,16,.96) 0%, 
 }
 .dv5-col-num {
   position: absolute; top: 22px; left: 22px;
-  font-family: 'Sora', sans-serif;
+  font-family: var(--font-sora), 'Sora', sans-serif;
   font-size: 22px; font-weight: 800;
   color: var(--laranja);
 }
 .dv5-col-vertical {
   position: absolute; bottom: 24px; left: 22px;
-  font-family: 'Sora', sans-serif;
+  font-family: var(--font-sora), 'Sora', sans-serif;
   font-size: 13px; font-weight: 700; letter-spacing: .18em;
   color: var(--branco);
   writing-mode: vertical-rl;
@@ -4209,14 +4209,14 @@ footer.site-footer { background: linear-gradient(180deg, rgba(14,14,16,.96) 0%, 
 }
 .dv6-card-icon svg { width: 30px; height: 30px; }
 .dv6-card-num {
-  font-family: 'Sora', sans-serif;
+  font-family: var(--font-sora), 'Sora', sans-serif;
   font-size: 44px; font-weight: 800;
   color: rgba(255,107,26,.18);
   letter-spacing: -.02em;
   line-height: 1;
 }
 .dv6-card-label {
-  font-family: 'Sora', sans-serif;
+  font-family: var(--font-sora), 'Sora', sans-serif;
   font-size: 11px; font-weight: 700; letter-spacing: .14em;
   color: var(--laranja);
 }
@@ -4397,7 +4397,7 @@ section.diff-section::before {
 }
 .cookie-banner-text strong {
   display: block;
-  font-family: 'Sora', sans-serif;
+  font-family: var(--font-sora), 'Sora', sans-serif;
   font-size: 14px;
   color: var(--branco);
   margin-bottom: 6px;

@@ -1,9 +1,29 @@
 import './globals.css';
+import { Sora, Inter, JetBrains_Mono } from 'next/font/google';
 import NavorScripts from '@/components/NavorScripts';
 import CookieConsent from '@/components/CookieConsent';
 import { siteConfig } from '@/shared/config/site';
 import { JsonLd } from '@/shared/seo/JsonLd';
 import { organizationSchema, websiteSchema } from '@/shared/seo/schema';
+
+const sora = Sora({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700', '800'],
+  variable: '--font-sora',
+  display: 'swap',
+});
+const inter = Inter({
+  subsets: ['latin'],
+  weight: ['400', '500', '600'],
+  variable: '--font-inter',
+  display: 'swap',
+});
+const jetMono = JetBrains_Mono({
+  subsets: ['latin'],
+  weight: ['400', '500'],
+  variable: '--font-jetmono',
+  display: 'swap',
+});
 
 export const metadata = {
   metadataBase: new URL(siteConfig.url),
@@ -52,14 +72,12 @@ export const viewport = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="pt-BR" suppressHydrationWarning>
+    <html
+      lang="pt-BR"
+      suppressHydrationWarning
+      className={`${sora.variable} ${inter.variable} ${jetMono.variable}`}
+    >
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
-          rel="stylesheet"
-        />
         <JsonLd data={organizationSchema} />
         <JsonLd data={websiteSchema} />
       </head>
