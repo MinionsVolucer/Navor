@@ -4381,8 +4381,6 @@ section.diff-section::before {
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-lg);
   padding: 18px 22px;
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
   animation: cookie-banner-in .35s var(--ease) both;
 }
 @keyframes cookie-banner-in {
@@ -4506,4 +4504,19 @@ section.diff-section::before {
 }
 @media (max-width: 420px) {
   .stat-strip { gap: 18px 16px; }
+}
+
+/* ============================================================
+   content-visibility: skip rendering of off-screen sections so
+   the browser does not pay layout/paint cost upfront. Excludes
+   .hero and .page-hero (always in initial viewport).
+   Massively reduces "Style & Layout" time on Lighthouse Mobile.
+   ============================================================ */
+section:not(.hero):not(.page-hero) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 800px;
+}
+footer.site-footer {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 480px;
 }
