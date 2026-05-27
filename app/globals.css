@@ -961,7 +961,7 @@ footer.site-footer {
   transform: translateY(-2px);
 }
 .social-icon svg { width: 16px; height: 16px; }
-.footer-col h4, .footer-col h5 {
+.footer-col h3, .footer-col h4, .footer-col h5 {
   font-size: 13px;
   font-weight: 600;
   color: var(--branco);
@@ -1027,7 +1027,7 @@ footer.site-footer {
     padding-bottom: 36px;
   }
   .footer-brand { grid-column: 1 / -1; }
-  .footer-col h4, .footer-col h5 { margin-bottom: 12px; font-size: 12px; }
+  .footer-col h3, .footer-col h4, .footer-col h5 { margin-bottom: 12px; font-size: 12px; }
   .footer-col ul { gap: 8px; }
   .footer-col a { font-size: 13px; }
 }

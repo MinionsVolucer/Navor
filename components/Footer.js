@@ -31,7 +31,7 @@ export default function Footer() {
             </div>
           </div>
           <div className="footer-col">
-            <h4>Serviços</h4>
+            <h3>Serviços</h3>
             <ul>
               <li><Link href="/centro-logistico">Centro logístico</Link></li>
               <li><Link href="/armazenagem">Armazenagem</Link></li>
@@ -41,7 +41,7 @@ export default function Footer() {
             </ul>
           </div>
           <div className="footer-col">
-            <h4>Plataforma</h4>
+            <h3>Plataforma</h3>
             <ul>
               <li><Link href="/tecnologia">Navor OS</Link></li>
               <li><Link href="/tecnologia#api">API & Documentação</Link></li>
@@ -51,7 +51,7 @@ export default function Footer() {
             </ul>
           </div>
           <div className="footer-col">
-            <h4>Empresa</h4>
+            <h3>Empresa</h3>
             <ul>
               <li><Link href="/empresa">Sobre a Navor</Link></li>
               <li><Link href="/empresa#lideranca">Liderança</Link></li>
@@ -61,7 +61,7 @@ export default function Footer() {
             </ul>
           </div>
           <div className="footer-col">
-            <h4>Contato</h4>
+            <h3>Contato</h3>
             <ul>
               <li><a href="mailto:contato@navor.com.br">contato@navor.com.br</a></li>
               <li><a href="tel:+551130000000">+55 11 3000-0000</a></li>

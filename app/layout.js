@@ -80,6 +80,14 @@ export default function RootLayout({ children }) {
       <head>
         <link rel="preconnect" href="https://images.unsplash.com" crossOrigin="" />
         <link rel="dns-prefetch" href="https://images.unsplash.com" />
+        {/* Preload the home page's largest contentful image (.coverage-list bg).
+            Wasteful on other routes, but the home gets a measurable LCP win. */}
+        <link
+          rel="preload"
+          as="image"
+          href="https://images.unsplash.com/photo-1494412651409-8963ce7935a7?auto=format&fit=crop&w=900&q=55"
+          fetchPriority="high"
+        />
         <JsonLd data={organizationSchema} />
         <JsonLd data={websiteSchema} />
       </head>
